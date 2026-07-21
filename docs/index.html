@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HYDRON | 氢燃料电池核心零部件与测试平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#0066ff',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar & minimal Tesla-style utilities */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffffff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #cbd5e1;
+        }
+
+        .tesla-card {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+        }
+        .tesla-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+        }
+
+        .tab-btn {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: #000;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateX(-50%);
+        }
+        .tab-btn.active::after {
+            width: 100%;
+        }
+        .tab-btn.active {
+            color: #000000;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-white text-neutral-900 font-sans antialiased selection:bg-neutral-900 selection:text-white flex flex-col min-h-screen">
+
+    <!-- Top Header Navigation (Tesla Style Minimal Bar) -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-neutral-100 transition-all duration-300" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" onclick="switchTab('home')" class="flex items-center space-x-3 group">
+                <div class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center text-xs font-bold tracking-tighter transition-transform group-hover:scale-105">
+                    H2
+                </div>
+                <span class="text-xl font-bold tracking-widest text-black uppercase">HYDRON<span class="text-neutral-400 font-light">TECH</span></span>
+            </a>
+
+            <!-- Horizontal Desktop Navigation Tabs -->
+            <nav class="hidden md:flex items-center space-x-10 text-sm tracking-wide text-neutral-500 font-medium">
+                <button onclick="switchTab('home')" id="tab-home" class="tab-btn active py-2 hover:text-black">首页概览</button>
+                <button onclick="switchTab('products')" id="tab-products" class="tab-btn py-2 hover:text-black">核心零部件</button>
+                <button onclick="switchTab('bop')" id="tab-bop" class="tab-btn py-2 hover:text-black">BOP 辅机系统</button>
+                <button onclick="switchTab('solutions')" id="tab-solutions" class="tab-btn py-2 hover:text-black">解决方案</button>
+                <button onclick="switchTab('about')" id="tab-about" class="tab-btn py-2 hover:text-black">关于我们</button>
+                <button onclick="switchTab('contact')" id="tab-contact" class="tab-btn py-2 hover:text-black">联系与询价</button>
+            </nav>
+
+            <!-- Actions / RFQ Drawer Trigger -->
+            <div class="flex items-center space-x-4">
+                <button onclick="openRFQDrawer()" class="relative p-2.5 rounded-full hover:bg-neutral-100 transition-colors text-neutral-800" title="询价清单">
+                    <i class="fa-solid fa-list-check text-lg"></i>
+                    <span id="rfqBadge" class="hidden absolute -top-1 -right-1 bg-black text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                </button>
+                <button onclick="switchTab('contact')" class="hidden sm:inline-flex items-center justify-center bg-black text-white px-6 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold hover:bg-neutral-800 transition-all shadow-sm hover:shadow">
+                    索取样品 / RFQ
+                </button>
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-neutral-800">
+                    <i class="fa-solid fa-bars text-xl" id="mobileMenuIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-neutral-200 px-6 py-4 space-y-3">
+            <button onclick="switchTab('home'); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-neutral-800 border-b border-neutral-100">首页概览</button>
+            <button onclick="switchTab('products'); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-neutral-800 border-b border-neutral-100">核心零部件</button>
+            <button onclick="switchTab('bop'); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-neutral-800 border-b border-neutral-100">BOP 辅机系统</button>
+            <button onclick="switchTab('solutions'); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-neutral-800 border-b border-neutral-100">解决方案</button>
+            <button onclick="switchTab('about'); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-neutral-800 border-b border-neutral-100">关于我们</button>
+            <button onclick="switchTab('contact'); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-neutral-800">联系与询价</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow">
+        
+        <!-- PAGE 1: HOME PAGE VIEW -->
+        <section id="page-home" class="page-content block">
+            <!-- Hero Banner Section -->
+            <div class="relative bg-neutral-950 text-white overflow-hidden py-24 lg:py-36">
+                <!-- Subtle Gradient Background Graphic -->
+                <div class="absolute inset-0 opacity-20 pointer-events-none">
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-600 rounded-full blur-[140px]"></div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/10 text-white/80 text-xs font-medium tracking-wider uppercase mb-6 backdrop-blur-sm border border-white/10">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>下一代氢能源动力解决方案</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-none">
+                        零排放引擎的核心动力
+                    </h1>
+                    <p class="mt-6 text-lg sm:text-xl text-neutral-400 max-w-2xl mx-auto font-light leading-relaxed">
+                        专注超薄膜电极 CCM、高密度双极板、高精度气体控制阀与百千瓦级电堆测试平台。以车规级精工，定义氢能产业新标准。
+                    </p>
+
+                    <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button onclick="switchTab('products')" class="w-full sm:w-auto px-8 py-4 bg-white text-black font-semibold text-sm rounded-full tracking-wider uppercase hover:bg-neutral-200 transition-all shadow-lg hover:shadow-xl">
+                            探索核心产品
+                        </button>
+                        <button onclick="switchTab('contact')" class="w-full sm:w-auto px-8 py-4 border border-neutral-700 text-white font-medium text-sm rounded-full tracking-wider uppercase hover:bg-white/10 transition-all">
+                            获取样品与规格书
+                        </button>
+                    </div>
+
+                    <!-- Key Spec Highlights Bar -->
+                    <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-neutral-800 pt-10 text-left max-w-5xl mx-auto">
+                        <div>
+                            <p class="text-3xl font-bold text-white tracking-tight">0.07<span class="text-xs text-neutral-400 font-normal ml-1">mm</span></p>
+                            <p class="text-xs text-neutral-500 uppercase tracking-wider mt-1">金属双极板超薄板厚</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-white tracking-tight">&gt;2.2<span class="text-xs text-neutral-400 font-normal ml-1">W/cm²</span></p>
+                            <p class="text-xs text-neutral-500 uppercase tracking-wider mt-1">CCM膜电极峰值功率密度</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-white tracking-tight">300<span class="text-xs text-neutral-400 font-normal ml-1">kW</span></p>
+                            <p class="text-xs text-neutral-500 uppercase tracking-wider mt-1">最大支持单堆测试平台</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-white tracking-tight">&gt;25,000<span class="text-xs text-neutral-400 font-normal ml-1">Hrs</span></p>
+                            <p class="text-xs text-neutral-500 uppercase tracking-wider mt-1">车规级设计寿命认证</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Products Cards Showcase (Tesla Card Style) -->
+            <div class="max-w-7xl mx-auto px-6 py-24">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">PRODUCT SHOWCASE</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 mt-2">核心产品矩阵</h2>
+                    </div>
+                    <p class="text-sm text-neutral-500 max-w-md mt-4 md:mt-0 font-light">
+                        鼠标悬停查看卡片概览，点击直接跳转至专属规格页面或加入询价。
+                    </p>
+                </div>
+
+                <!-- Products Grid -->
+                <div id="homeProductGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Cards dynamically injected via JS -->
+                </div>
+
+                <div class="mt-16 text-center">
+                    <button onclick="switchTab('products')" class="inline-flex items-center space-x-2 text-sm font-semibold tracking-wider text-black uppercase hover:opacity-70 transition-opacity">
+                        <span>查看全部 5 大类产品线</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Minimalist Tech Feature Section -->
+            <div class="bg-neutral-50 border-y border-neutral-100 py-24">
+                <div class="max-w-7xl mx-auto px-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">MANUFACTURING & QUALITY</span>
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 mt-2 leading-tight">
+                                车规级工业制造，精确到微米级的工艺把控
+                            </h2>
+                            <p class="mt-4 text-neutral-600 font-light leading-relaxed">
+                                我们拥有自动化CCM连卷涂布线、精密金属冲压与激光焊接连线，以及百级无尘装配车间。所有测试台架与阀件均通过最严格的氢气高压脉冲及耐腐蚀测试。
+                            </p>
+                            
+                            <div class="mt-8 space-y-4">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center shrink-0 text-xs font-bold">1</div>
+                                    <div>
+                                        <h4 class="text-base font-semibold text-neutral-900">100% 自动超声波在线缺陷检测</h4>
+                                        <p class="text-sm text-neutral-500 font-light mt-0.5">保障膜电极涂层厚度极差小于±2%，零微孔缺陷。</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center shrink-0 text-xs font-bold">2</div>
+                                    <div>
+                                        <h4 class="text-base font-semibold text-neutral-900">纳米级 Conductive Gold/Carbon 涂层</h4>
+                                        <p class="text-sm text-neutral-500 font-light mt-0.5">极低接触电阻(&lt;2 mΩ·cm²)，抵御强酸性电化学腐蚀环境。</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-10">
+                                <button onclick="switchTab('about')" class="px-6 py-3 bg-neutral-900 text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-neutral-800 transition-all">
+                                    了解我们的研发实力
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Graphic Visualization Box -->
+                        <div class="bg-white border border-neutral-200 rounded-3xl p-8 shadow-sm flex flex-col justify-between h-[420px] relative overflow-hidden group">
+                            <!-- Visual Graphic Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-neutral-50 to-neutral-100 flex items-center justify-center">
+                                <svg class="w-full h-full text-neutral-300 opacity-60" viewBox="0 0 400 400" fill="none">
+                                    <path d="M0,100 Q200,50 400,100 T800,100" stroke="currentColor" stroke-width="2" fill="none"/>
+                                    <path d="M0,180 Q200,130 400,180 T800,180" stroke="currentColor" stroke-width="2" fill="none"/>
+                                    <path d="M0,260 Q200,210 400,260 T800,260" stroke="currentColor" stroke-width="2" fill="none"/>
+                                    <circle cx="200" cy="200" r="120" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                    <circle cx="200" cy="200" r="60" fill="currentColor" class="text-neutral-200"/>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+                                    <div class="w-16 h-16 rounded-2xl bg-black text-white flex items-center justify-center text-2xl mb-4 shadow-xl">
+                                        <i class="fa-solid fa-atom"></i>
+                                    </div>
+                                    <span class="text-xs font-mono uppercase tracking-widest text-neutral-400">HYDRON PRECISION LAB</span>
+                                    <h3 class="text-2xl font-bold text-neutral-900 mt-1">IATF 16949 / ISO 19880 认证</h3>
+                                    <p class="text-xs text-neutral-500 mt-2 max-w-xs font-light">全栈自主可控车规级标准流程与极端工况环境模拟试验台</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: PRODUCTS PAGE VIEW -->
+        <section id="page-products" class="page-content hidden py-16">
+            <div class="max-w-7xl mx-auto px-6">
+                <!-- Page Header -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">PRODUCTS & COMPONENTS</span>
+                    <h1 class="text-4xl font-extrabold tracking-tight text-neutral-900 mt-2">全系氢燃料电池零部件与装备</h1>
+                    <p class="mt-4 text-neutral-500 font-light text-base">
+                        提供从核心膜电极材料、双极板、流体控制阀组到电堆与系统级高精度测试平台的完整产品体系。
+                    </p>
+
+                    <!-- Filter Tabs -->
+                    <div class="mt-8 flex flex-wrap justify-center gap-2" id="categoryFilters">
+                        <button onclick="filterProducts('all')" class="filter-btn active px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-900 bg-neutral-900 text-white transition-all">全部组件</button>
+                        <button onclick="filterProducts('ccm')" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">CCM/膜电极</button>
+                        <button onclick="filterProducts('bipolar')" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">双极板</button>
+                        <button onclick="filterProducts('bop')" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">BOP辅机零部件</button>
+                        <button onclick="filterProducts('testbench')" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">测试平台</button>
+                        <button onclick="filterProducts('fluid')" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">液体泵与氢气阀</button>
+                    </div>
+                </div>
+
+                <!-- Product Cards List Grid -->
+                <div id="fullProductGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Dynamic Injected Products -->
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2.5: BOP COMPONENTS VIEW -->
+        <section id="page-bop" class="page-content hidden py-16">
+            <div class="max-w-7xl mx-auto px-6">
+                <!-- Page Header -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">BALANCE OF PLANT (BOP)</span>
+                    <h1 class="text-4xl font-extrabold tracking-tight text-neutral-900 mt-2">BOP 辅机系统与关键零部件</h1>
+                    <p class="mt-4 text-neutral-500 font-light text-base">
+                        车规级与工业级 BOP（Balance of Plant）辅助系统总成，涵盖高压无油离心空压机、阳极氢气循环泵、大风量高效冷却风扇、电子三通控制阀及去离子水气分离装置。
+                    </p>
+                </div>
+
+                <!-- BOP Products Grid -->
+                <div id="bopProductGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Dynamic Injected BOP Products -->
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: PRODUCT DETAIL VIEW -->
+        <section id="page-product-detail" class="page-content hidden py-16">
+            <div class="max-w-7xl mx-auto px-6">
+                <!-- Back Button -->
+                <button onclick="switchTab('products')" class="inline-flex items-center space-x-2 text-xs uppercase tracking-widest text-neutral-500 hover:text-black transition-colors mb-8">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>返回产品列表</span>
+                </button>
+
+                <div id="productDetailContainer" class="bg-white border border-neutral-200 rounded-3xl p-8 lg:p-12 shadow-sm">
+                    <!-- Dynamically populated detail view -->
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4: SOLUTIONS PAGE VIEW -->
+        <section id="page-solutions" class="page-content hidden py-16">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">APPLICATIONS & SOLUTIONS</span>
+                    <h1 class="text-4xl font-extrabold tracking-tight text-neutral-900 mt-2">全场景氢能应用解决方案</h1>
+                    <p class="mt-4 text-neutral-500 font-light text-base">
+                        从商用车、乘用车到重型集卡、固定式储能电站，我们为全球客户定制高质量零部件解决方案。
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="border border-neutral-200 rounded-3xl p-8 bg-neutral-50 hover:bg-white transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-neutral-900 text-white flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-truck-front"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-neutral-900">重卡与重型工程机械</h3>
+                        <p class="mt-3 text-sm text-neutral-500 font-light leading-relaxed">
+                            针对150kW-300kW大功率重卡电堆，提供耐高压大流量氢气循环阀件、高抗腐蚀金属双极板及大电流密度的膜电极，确保极端重载下的可靠寿命。
+                        </p>
+                        <ul class="mt-6 space-y-2 text-xs font-medium text-neutral-700">
+                            <li><i class="fa-solid fa-check text-neutral-900 mr-2"></i> 支持极端-30℃低温冷启动</li>
+                            <li><i class="fa-solid fa-check text-neutral-900 mr-2"></i> 质子交换膜抗机械蠕变增强</li>
+                        </ul>
+                    </div>
+
+                    <div class="border border-neutral-200 rounded-3xl p-8 bg-neutral-50 hover:bg-white transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-neutral-900 text-white flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-car-battery"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-neutral-900">乘用车及轻型商用车</h3>
+                        <p class="mt-3 text-sm text-neutral-500 font-light leading-relaxed">
+                            追求极致的功率密度与低成本。通过超薄0.07mm冲压金属双极板及低铂载量CCM（低至0.12g/kW），实现车规级级乘用化规模生产。
+                        </p>
+                        <ul class="mt-6 space-y-2 text-xs font-medium text-neutral-700">
+                            <li><i class="fa-solid fa-check text-neutral-900 mr-2"></i> 极高体积功率密度 4.5kW/L</li>
+                            <li><i class="fa-solid fa-check text-neutral-900 mr-2"></i> 车规级 IATF 16949 零部件认证</li>
+                        </ul>
+                    </div>
+
+                    <div class="border border-neutral-200 rounded-3xl p-8 bg-neutral-50 hover:bg-white transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-neutral-900 text-white flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-industry"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-neutral-900">MW级热电联供与固定发电机</h3>
+                        <p class="mt-3 text-sm text-neutral-500 font-light leading-relaxed">
+                            长寿命石墨双极板与分布式测试平台系统。专为连贯运转30,000小时以上的设计需求研发，保障高电能转换效率与极低维护成本。
+                        </p>
+                        <ul class="mt-6 space-y-2 text-xs font-medium text-neutral-700">
+                            <li><i class="fa-solid fa-check text-neutral-900 mr-2"></i> 长效耐腐蚀石墨基底</li>
+                            <li><i class="fa-solid fa-check text-neutral-900 mr-2"></i> 支持远程多维度模块监控</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 5: ABOUT US PAGE VIEW -->
+        <section id="page-about" class="page-content hidden py-16">
+            <div class="max-w-7xl mx-auto px-6">
+                <!-- Header -->
+                <div class="max-w-3xl mb-16">
+                    <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">ABOUT HYDRON</span>
+                    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-neutral-900 mt-2">
+                        以极简工程哲学，加速清洁能源时代的到来
+                    </h1>
+                    <p class="mt-6 text-lg text-neutral-600 font-light leading-relaxed">
+                        HYDRON TECH 创立于新能源技术快速变革的前沿。我们相信，卓越的产品无需繁复的外表，只需极致的性能、精密的工艺与无与伦比的可靠性。
+                    </p>
+                </div>
+
+                <!-- Story / Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 border-t border-neutral-200 pt-12">
+                    <div>
+                        <h3 class="text-lg font-bold text-neutral-900 uppercase tracking-wider">01 / 精精密研发</h3>
+                        <p class="mt-3 text-sm text-neutral-500 font-light leading-relaxed">
+                            团队拥有超过 15 年的质子交换膜燃料电池（PEMFC）及水制氢（PEMEC）研发经验。设立有极化曲线分析室、电化学 EIS 分析实验室与极端耐久测试中心。
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-bold text-neutral-900 uppercase tracking-wider">02 / 垂直一体化制造</h3>
+                        <p class="mt-3 text-sm text-neutral-500 font-light leading-relaxed">
+                            从 CCM 浆料配方制备、自动化狭缝挤压涂布，到金属极板激光焊接与无感流体泵的研发，HYDRON 拥有全链条的核心知识产权与生产设备。
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-bold text-neutral-900 uppercase tracking-wider">03 / 全球交付承诺</h3>
+                        <p class="mt-3 text-sm text-neutral-500 font-light leading-relaxed">
+                            产品已出口至欧洲、北美及东亚超过 20 个国家与地区，为全球超过 150 家车企、电堆集成商及科研院所提供高质量产品。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Stats Visual Banner -->
+                <div class="mt-20 bg-neutral-900 rounded-3xl p-10 lg:p-16 text-white grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div>
+                        <p class="text-5xl font-extrabold tracking-tight">120+</p>
+                        <p class="text-xs text-neutral-400 uppercase tracking-widest mt-2">核心发明专利与软件著作</p>
+                    </div>
+                    <div>
+                        <p class="text-5xl font-extrabold tracking-tight">500MW</p>
+                        <p class="text-xs text-neutral-400 uppercase tracking-widest mt-2">CCM 膜电极年产规模</p>
+                    </div>
+                    <div>
+                        <p class="text-5xl font-extrabold tracking-tight">99.98%</p>
+                        <p class="text-xs text-neutral-400 uppercase tracking-widest mt-2">出厂零缺陷合格率</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 6: CONTACT & RFQ PAGE VIEW -->
+        <section id="page-contact" class="page-content hidden py-16">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+                    <!-- Left: Contact info -->
+                    <div class="lg:col-span-5">
+                        <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">GET IN TOUCH</span>
+                        <h1 class="text-4xl font-extrabold tracking-tight text-neutral-900 mt-2">联系我们的工程师</h1>
+                        <p class="mt-4 text-neutral-500 font-light text-sm leading-relaxed">
+                            需要索取 CCM 样品、获取双极板CAD图纸或定制大功率测试平台规格？请填写右侧表单，我们的工程团队将在 24 小时内与您联系。
+                        </p>
+
+                        <div class="mt-10 space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 rounded-full bg-neutral-100 flex items-center justify-center shrink-0 text-neutral-800">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-neutral-400">全球总部 & 研发中心</p>
+                                    <p class="text-sm font-medium text-neutral-900 mt-0.5">上海市嘉定区氢能产业园新能源路88号</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 rounded-full bg-neutral-100 flex items-center justify-center shrink-0 text-neutral-800">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-neutral-400">商务与RFQ询价邮箱</p>
+                                    <p class="text-sm font-medium text-neutral-900 mt-0.5">sales@hydron-tech.com</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 rounded-full bg-neutral-100 flex items-center justify-center shrink-0 text-neutral-800">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-neutral-400">技术支持热线</p>
+                                    <p class="text-sm font-medium text-neutral-900 mt-0.5">+86 (021) 8888-9999</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Direct Inquiry Form -->
+                    <div class="lg:col-span-7 border border-neutral-200 rounded-3xl p-8 lg:p-12 bg-white shadow-sm">
+                        <h2 class="text-2xl font-bold tracking-tight text-neutral-900 mb-6">发送询价申请 (RFQ)</h2>
+                        
+                        <form onsubmit="handleInquirySubmit(event)" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2">您的姓名 *</label>
+                                    <input type="text" required placeholder="例如：张先生" class="w-full px-4 py-3 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2">公司/机构名称 *</label>
+                                    <input type="text" required placeholder="例如：某某汽车/电堆科技公司" class="w-full px-4 py-3 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2">工作邮箱 *</label>
+                                    <input type="email" required placeholder="name@company.com" class="w-full px-4 py-3 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2">联系电话 *</label>
+                                    <input type="tel" required placeholder="+86 138..." class="w-full px-4 py-3 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2">需求零部件类型</label>
+                                <select id="inquiryComponentSelect" class="w-full px-4 py-3 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors text-sm bg-white">
+                                    <option value="General">综合咨询 / 多项采购</option>
+                                    <option value="CCM">CCM 催化剂涂覆膜</option>
+                                    <option value="Bipolar">金属 / 石墨双极板</option>
+                                    <option value="BOP">BOP 辅机系统 (空压机/循环泵/风扇/阀门)</option>
+                                    <option value="TestBench">燃料电池测试平台 (10kW-300kW)</option>
+                                    <option value="LiquidPump">高压无泄漏液体泵 / 冷却泵</option>
+                                    <option value="GasValve">氢气高压比例阀 / 电磁阀</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2">详细规格或采购需求描述</label>
+                                <textarea rows="4" placeholder="请填写具体技术指标（如功率、介质温度、工作压力、预期采购量等）..." class="w-full px-4 py-3 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors text-sm"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 bg-black text-white text-xs uppercase tracking-widest font-semibold rounded-xl hover:bg-neutral-800 transition-all shadow-md">
+                                提交需求清单 (Submit Request)
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RFQ Sidebar Drawer -->
+    <div id="rfqDrawer" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden transition-opacity">
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white p-8 overflow-y-auto flex flex-col justify-between shadow-2xl">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-neutral-200">
+                    <h3 class="text-lg font-bold text-neutral-900 uppercase tracking-wider">询价清单 (RFQ List)</h3>
+                    <button onclick="closeRFQDrawer()" class="text-neutral-400 hover:text-black p-2">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+
+                <div id="rfqItemsList" class="py-6 space-y-4">
+                    <!-- Dynamic RFQ Items -->
+                    <p class="text-sm text-neutral-400 font-light text-center py-8">您的询价清单为空，点击产品卡片上的“+ 询价”添加。</p>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-neutral-200">
+                <button onclick="closeRFQDrawer(); switchTab('contact');" class="w-full py-3.5 bg-black text-white text-xs uppercase tracking-widest font-semibold rounded-xl hover:bg-neutral-800 transition-all">
+                    前往提交询价表单
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast Modal -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-neutral-900 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center space-x-3 border border-neutral-800">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <span id="toastMessage" class="text-xs font-medium tracking-wide">已添加到询价清单</span>
+    </div>
+
+    <!-- Minimalist Tesla Style Footer -->
+    <footer class="bg-white border-t border-neutral-100 py-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center space-x-3">
+                <span class="text-xs font-bold tracking-widest uppercase text-black">HYDRON TECH</span>
+                <span class="text-xs text-neutral-400 font-light">© 2026 HYDRON Energy Inc. All rights reserved.</span>
+            </div>
+
+            <div class="flex space-x-8 text-xs text-neutral-500 font-medium">
+                <a href="#" class="hover:text-black transition-colors">隐私政策</a>
+                <a href="#" class="hover:text-black transition-colors">使用条款</a>
+                <a href="#" class="hover:text-black transition-colors">技术规格与下载</a>
+                <a href="#" class="hover:text-black transition-colors">全球分支机构</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data Structure for Fuel Cell Products & BOP Components
+        const productsData = [
+            {
+                id: 'ccm-01',
+                category: 'ccm',
+                name: 'CCM 催化剂涂覆膜 (膜电极核心)',
+                badge: '高性能车规级',
+                subtitle: 'Ultra-thin Platinum/Carbon CCM',
+                description: '采用高精度双面狭缝挤压涂布技术，具有超低铂载量（&le;0.15g/kW）与高质子导电率。适用于高功率密度燃料电池电堆。',
+                specs: [
+                    { key: '铂载量', val: '0.12 - 0.25 mg/cm²' },
+                    { key: '峰值功率密度', val: '> 2.2 W/cm²' },
+                    { key: '使用寿命', val: '> 20,000 小时' },
+                    { key: '基膜厚度', val: '8 µm - 15 µm' }
+                ],
+                icon: 'fa-layer-group',
+                color: 'bg-neutral-100'
+            },
+            {
+                id: 'bop-01',
+                category: 'bop',
+                name: '车规级高速离心式无油空压机',
+                badge: 'BOP 核心气源',
+                subtitle: 'High-Speed Air Compressor',
+                description: '采用空气轴承与超高速无刷永磁电机技术，气源无油纯净，具备超高压比与极宽的稳定喘振裕度，显著提升电堆阴极供气效率。',
+                specs: [
+                    { key: '最高转速', val: '100,000 RPM' },
+                    { key: '最大压比', val: '3.2' },
+                    { key: '额定流量', val: '140 g/s' },
+                    { key: '轴承类型', val: '动压空气轴承 (无油)' }
+                ],
+                icon: 'fa-wind',
+                color: 'bg-neutral-100'
+            },
+            {
+                id: 'bop-02',
+                category: 'bop',
+                name: '阳极氢气循环泵 (Recirculation Blower)',
+                badge: 'BOP 氢气回路',
+                subtitle: 'Hydrogen Recirculation Pump',
+                description: '专为燃料电池阳极未反应氢气的循环利用设计，抗高湿与夹水工况，采用密封防爆结构与高耐腐蚀涂层，确保无氢泄漏。',
+                specs: [
+                    { key: '最大流量', val: '650 L/min' },
+                    { key: '工作压差', val: '35 kPa' },
+                    { key: '防爆等级', val: 'Ex d IIB T4 Gb' },
+                    { key: '控制方式', val: 'CAN 总线闭环调速' }
+                ],
+                icon: 'fa-arrows-spin',
+                color: 'bg-neutral-100'
+            },
+            {
+                id: 'bop-03',
+                category: 'bop',
+                name: '大风量车规高效冷却风扇总成',
+                badge: 'BOP 散热系统',
+                subtitle: 'High-Performance Radiator Fan Assembly',
+                description: '针对 100kW+ 大功率电堆热管理需求设计，采用高压风叶优化与PWM无级调速无刷电机，抗风阻强且低噪音。',
+                specs: [
+                    { key: '额定风量', val: '4,500 m³/h' },
+                    { key: '工作电压', val: '24V / 800V HV' },
+                    { key: '防护等级', val: 'IP68 防水防尘' },
+                    { key: '声级指标', val: '< 68 dB(A)' }
+                ],
+                icon: 'fa-fan',
+                color: 'bg-neutral-100'
+            },
+            {
+                id: 'bop-04',
+                category: 'bop',
+                name: '电子三通比例温控阀 (Thermal E-Valve)',
+                badge: 'BOP 精密流体',
+                subtitle: 'Electronic 3-Way Thermal Control Valve',
+                description: '精准控制燃料电池冷却液小循环与大循环切换，具备毫秒级响应能力与高精度步进控制，确保电堆时刻工作在最佳温度区间。',
+                specs: [
+                    { key: '口径尺寸', val: 'DN32 / DN40' },
+                    { key: '控制精度', val: '± 0.5 ℃' },
+                    { key: '响应时间', val: '< 0.8 s' },
+                    { key: '耐受温度', val: '-40 ℃ ~ 105 ℃' }
+                ],
+                icon: 'fa-shuffle',
+                color: 'bg-neutral-100'
+            },
+            {
+                id: 'bop-05',
+                category: 'bop',
+                name: '一体化水气分离器与去离子树脂罐',
+                badge: 'BOP 辅助过滤',
+                subtitle: 'Deionizer & Water-Gas Separator Unit',
+                description: '高透气离心水气分离与高容水量去离子树脂结合，维持冷却液极低电导率（<0.5 µS/cm），防止电堆寄生漏电。',
+                specs: [
+                    { key: '电导率控制', val: '< 0.5 µS/cm' },
+                    { key: '分离效率', val: '> 99.2%' },
+                    { key: '耐受压力', val: '0.6 MPa' },
+                    { key: '更换周期', val: '> 3,000 小时' }
+                ],
+                icon: 'fa-filter',
+                color: 'bg-neutral-100'
+            },
+            {
+                id: 'bipolar-02',
+                category: 'bipolar',
+                name: '超薄金属双极板 (Ultra-thin Bipolar Plate)',
+                badge: '0.07mm 精密冲压',
+                subtitle: 'Stamped Titanium / Stainless Steel Plate',
+                description: '通过精密高速冲压与激光无缝焊接成型，表面覆盖耐腐蚀微晶金/碳导电涂层，极大地缩小电堆体积与重量。',
+                specs: [
+                    { key: '基材厚度', val: '0.07 mm - 0.10 mm' },
+                    { key: '接触电阻', val: '< 2.0 mΩ·cm²' },
+                    { key: '腐蚀电流', val: '< 0.1 µA/cm²' },
+                    { key: '平整度', val: '< 0.05 mm' }
+                ],
+                icon: 'fa-border-all',
+                color: 'bg-neutral-100'
+            },
+            {
+                id: 'testbench-03',
+                category: 'testbench',
+                name: '150kW/300kW 电堆测试平台',
+                badge: '高精度系统平台',
+                subtitle: 'Fuel Cell Stack Test System',
+                description: '集成分气系统、精密湿化器、电子负载与EIS在线阻抗分析仪。支持全自动24/7耐久性与工况模拟试验。',
+                specs: [
+                    { key: '功率范围', val: '10kW - 300kW 可选' },
+                    { key: '流量控制精度', val: '±0.2% F.S.' },
+                    { key: '湿化温度范围', val: '室温 ~ 95 ℃' },
+                    { key: '安全防护', val: '防爆三级防泄漏联动' }
+                ],
+                icon: 'fa-sliders',
+                color: 'bg-neutral-100'
+            },
+            {
+                id: 'pump-04',
+                category: 'fluid',
+                name: '无刷磁力驱高压冷却液体泵',
+                badge: '零泄漏防护',
+                subtitle: 'High-Insulation Coolant Pump',
+                description: '专为燃料电池去离子冷却回路设计，具备绝缘电阻高（&gt;500MΩ）、低噪声与超强耐温性能。',
+                specs: [
+                    { key: '最大流量', val: '120 L/min' },
+                    { key: '工作电压', val: '24V / 400V DC' },
+                    { key: '防护等级', val: 'IP67 / IP6K9K' },
+                    { key: '介质绝缘性', val: '> 500 MΩ' }
+                ],
+                icon: 'fa-faucet-drip',
+                color: 'bg-neutral-100'
+            },
+            {
+                id: 'valve-05',
+                category: 'fluid',
+                name: '氢气高压比例控制阀 (H2 Valve)',
+                badge: '车规级认证',
+                subtitle: 'Proportional Hydrogen Control Valve',
+                description: '毫秒级响应速度，精确调节阳极氢气供气压力与流量。具备防高压冲击与极低内泄漏率。',
+                specs: [
+                    { key: '工作压力', val: '0.1 - 2.5 MPa' },
+                    { key: '响应时间', val: '< 15 ms' },
+                    { key: '内部泄漏率', val: '< 1 Ncm³/h' },
+                    { key: '认证规范', val: 'EC79 / ISO 19880' }
+                ],
+                icon: 'fa-gears',
+                color: 'bg-neutral-100'
+            }
+        ];
+
+        // RFQ Cart State
+        let rfqCart = [];
+
+        // DOM Loaded Init
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHomeProducts();
+            renderFullProducts('all');
+            renderBopProducts();
+        });
+
+        // Render BOP Page Specific Products
+        function renderBopProducts() {
+            const container = document.getElementById('bopProductGrid');
+            if (!container) return;
+
+            const bopItems = productsData.filter(p => p.category === 'bop');
+            container.innerHTML = bopItems.map(p => createTeslaCardHTML(p)).join('');
+        }
+
+        // Tab Switching Handler
+        function switchTab(tabId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(p => p.classList.add('hidden'));
+
+            // Show selected page
+            const targetPage = document.getElementById(`page-${tabId}`);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+
+            // Update Header Tab Highlight
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(t => t.classList.remove('active'));
+
+            const activeTab = document.getElementById(`tab-${tabId}`);
+            if (activeTab) {
+                activeTab.classList.add('active');
+            }
+
+            // Scroll smoothly to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Home Product Grid (First 3 item teasers)
+        function renderHomeProducts() {
+            const container = document.getElementById('homeProductGrid');
+            if (!container) return;
+
+            const items = productsData.slice(0, 3);
+            container.innerHTML = items.map(p => createTeslaCardHTML(p)).join('');
+        }
+
+        // Render Full Product Grid with Filter
+        function renderFullProducts(category) {
+            const container = document.getElementById('fullProductGrid');
+            if (!container) return;
+
+            const filtered = category === 'all' 
+                ? productsData 
+                : productsData.filter(p => p.category === category);
+
+            container.innerHTML = filtered.map(p => createTeslaCardHTML(p)).join('');
+        }
+
+        // Filter Buttons Click
+        function filterProducts(category) {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(b => {
+                b.classList.remove('bg-neutral-900', 'text-white', 'border-neutral-900');
+                b.classList.add('border-neutral-200', 'text-neutral-600');
+            });
+
+            event.currentTarget.classList.remove('border-neutral-200', 'text-neutral-600');
+            event.currentTarget.classList.add('bg-neutral-900', 'text-white', 'border-neutral-900');
+
+            renderFullProducts(category);
+        }
+
+        // Generate Tesla-style Liftable Product Card HTML
+        function createTeslaCardHTML(p) {
+            return `
+                <div class="tesla-card bg-white border border-neutral-200 rounded-3xl p-8 flex flex-col justify-between cursor-pointer group" onclick="openProductDetail('${p.id}')">
+                    <div>
+                        <!-- Card Header Badge & Icon -->
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-[10px] uppercase font-bold tracking-widest px-3 py-1 bg-neutral-100 text-neutral-800 rounded-full border border-neutral-200">${p.badge}</span>
+                            <div class="w-10 h-10 rounded-full bg-neutral-50 border border-neutral-100 flex items-center justify-center text-neutral-700 group-hover:bg-black group-hover:text-white transition-colors">
+                                <i class="fa-solid ${p.icon} text-sm"></i>
+                            </div>
+                        </div>
+
+                        <!-- Product Title -->
+                        <h3 class="text-xl font-bold tracking-tight text-neutral-900 group-hover:text-black transition-colors">${p.name}</h3>
+                        <p class="text-xs text-neutral-400 font-mono mt-1">${p.subtitle}</p>
+
+                        <p class="text-sm text-neutral-500 font-light mt-4 line-clamp-2 leading-relaxed">
+                            ${p.description}
+                        </p>
+
+                        <!-- Key Specs List -->
+                        <div class="mt-6 pt-6 border-t border-neutral-100 grid grid-cols-2 gap-3 text-xs">
+                            ${p.specs.slice(0, 2).map(s => `
+                                <div>
+                                    <span class="text-neutral-400 block text-[10px] uppercase tracking-wider">${s.key}</span>
+                                    <span class="font-semibold text-neutral-800 mt-0.5 block">${s.val}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Card Bottom Trigger -->
+                    <div class="mt-8 pt-4 flex items-center justify-between">
+                        <span class="text-xs font-semibold tracking-wider uppercase text-black group-hover:underline flex items-center gap-2">
+                            了解详细规格 <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </span>
+                        
+                        <button onclick="event.stopPropagation(); addToRFQ('${p.id}')" class="p-2 text-neutral-400 hover:text-black hover:bg-neutral-100 rounded-full transition-colors" title="加入询价">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Open Product Detail Page
+        function openProductDetail(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+
+            const container = document.getElementById('productDetailContainer');
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Left Visual Canvas Graphic -->
+                    <div class="lg:col-span-5 bg-neutral-900 rounded-2xl p-10 text-white flex flex-col justify-between h-[380px] relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-20">
+                            <svg class="w-full h-full text-white" viewBox="0 0 200 200">
+                                <circle cx="100" cy="100" r="80" stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="4"/>
+                                <circle cx="100" cy="100" r="40" stroke="currentColor" stroke-width="1" fill="none"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-mono tracking-widest uppercase text-neutral-400">PART SPECIFICATION SHEET</span>
+                            <h2 class="text-2xl font-bold tracking-tight mt-2">${product.name}</h2>
+                            <p class="text-xs text-neutral-400 font-mono mt-1">${product.subtitle}</p>
+                        </div>
+
+                        <div class="relative z-10">
+                            <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-2xl text-white mb-4">
+                                <i class="fa-solid ${product.icon}"></i>
+                            </div>
+                            <span class="text-xs font-light text-neutral-300">认证级别: ${product.badge}</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Specs & Information -->
+                    <div class="lg:col-span-7">
+                        <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">PRODUCT OVERVIEW</span>
+                        <h1 class="text-3xl font-extrabold text-neutral-900 mt-1">${product.name}</h1>
+                        <p class="mt-4 text-sm text-neutral-600 font-light leading-relaxed">${product.description}</p>
+
+                        <div class="mt-8">
+                            <h4 class="text-xs font-bold uppercase tracking-widest text-neutral-400 mb-4">技术参数与指标 (Technical Specifications)</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                ${product.specs.map(s => `
+                                    <div class="bg-neutral-50 p-4 rounded-xl border border-neutral-100">
+                                        <p class="text-[10px] font-bold uppercase tracking-wider text-neutral-400">${s.key}</p>
+                                        <p class="text-base font-bold text-neutral-900 mt-1">${s.val}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="mt-10 flex flex-wrap gap-4">
+                            <button onclick="addToRFQ('${product.id}')" class="px-8 py-3.5 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-neutral-800 transition-all shadow-md">
+                                加入 RFQ 询价清单
+                            </button>
+                            <button onclick="switchTab('contact'); document.getElementById('inquiryComponentSelect').value='${product.category.toUpperCase()}'" class="px-8 py-3.5 border border-neutral-300 text-neutral-800 text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-neutral-50 transition-all">
+                                直接索取 CAD / 图纸样品
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            switchTab('product-detail');
+        }
+
+        // RFQ Drawer Handlers
+        function addToRFQ(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+
+            if (!rfqCart.some(item => item.id === productId)) {
+                rfqCart.push(product);
+                updateRFQBadge();
+                renderRFQList();
+                showToast(`已添加 [${product.name}] 至询价单`);
+            } else {
+                showToast(`该零部件已在询价单中`);
+            }
+        }
+
+        function removeFromRFQ(productId) {
+            rfqCart = rfqCart.filter(item => item.id !== productId);
+            updateRFQBadge();
+            renderRFQList();
+        }
+
+        function updateRFQBadge() {
+            const badge = document.getElementById('rfqBadge');
+            if (rfqCart.length > 0) {
+                badge.innerText = rfqCart.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function renderRFQList() {
+            const list = document.getElementById('rfqItemsList');
+            if (rfqCart.length === 0) {
+                list.innerHTML = `<p class="text-sm text-neutral-400 font-light text-center py-8">您的询价清单为空，点击产品卡片上的“+ 询价”添加。</p>`;
+                return;
+            }
+
+            list.innerHTML = rfqCart.map(item => `
+                <div class="flex items-center justify-between p-4 bg-neutral-50 rounded-2xl border border-neutral-100">
+                    <div>
+                        <p class="text-xs font-bold text-neutral-900">${item.name}</p>
+                        <p class="text-[10px] text-neutral-400">${item.badge}</p>
+                    </div>
+                    <button onclick="removeFromRFQ('${item.id}')" class="text-neutral-400 hover:text-red-500 p-2 text-xs">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function openRFQDrawer() {
+            document.getElementById('rfqDrawer').classList.remove('hidden');
+        }
+
+        function closeRFQDrawer() {
+            document.getElementById('rfqDrawer').classList.add('hidden');
+        }
+
+        // Toast Feedback
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msg = document.getElementById('toastMessage');
+            msg.innerText = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // Contact Form Handle
+        function handleInquirySubmit(e) {
+            e.preventDefault();
+            showToast('询价申请提交成功！我们的工程师将尽快回复您。');
+            e.target.reset();
+        }
+
+        // Mobile Nav Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
