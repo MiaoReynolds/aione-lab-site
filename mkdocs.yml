@@ -1,6 +1,6 @@
-site_name: HYDRON TECH
+site_name: SUGITECH
 site_description: Hydrogen fuel cell components and testing platform website
-site_url: https://miaoreynolds.github.io/aione-lab-site/
+site_url: https://sugitechfc.com/
 
 nav:
   - Home: index.html
