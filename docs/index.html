@@ -212,6 +212,14 @@
                     </div>
                     <button onclick="showSinocat()" class="rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:bg-neutral-700">查看产品 →</button>
                 </div>
+                <div class="mt-5 flex flex-col lg:flex-row items-center gap-8 rounded-3xl border border-neutral-200 p-8 bg-white">
+                    <img src="assets/shdeoksan/logo.webp" class="w-48 h-20 object-contain" alt="上海德欧隆">
+                    <div class="flex-1 text-center lg:text-left">
+                        <p class="text-xs tracking-widest text-neutral-500">合作伙伴 · PARTNER</p>
+                        <h2 class="mt-2 text-xl font-bold">上海德欧隆电子科技有限公司</h2>
+                    </div>
+                    <button onclick="showShdeoksan()" class="rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:bg-neutral-700">查看产品 →</button>
+                </div>
             </aside>
         </section>
 
@@ -234,6 +242,7 @@
                         <option value="truqing">创氢能源</option>
                         <option value="chonry">创锐泵业</option>
                         <option value="sinocat">中自科技</option>
+                        <option value="shdeoksan">上海德欧隆</option>
                     </select>
                 </div>
                 <div id="categoryFilters" role="group" aria-label="产品分类" class="grid grid-cols-2 lg:grid-cols-4 gap-2 bg-neutral-100 p-2 rounded-2xl"></div>
@@ -328,7 +337,7 @@
                         以极简工程哲学，加速清洁能源时代的到来
                     </h1>
                     <p class="mt-6 text-lg text-neutral-600 font-light leading-relaxed">
-                        SUGITECH 与创氢能源、创锐泵业和中自科技合作，为燃料电池研究、系统集成与流体传输提供产品选型和采购咨询。
+                        SUGITECH 与创氢能源、创锐泵业、中自科技和上海德欧隆合作，为燃料电池研究、系统集成与流体传输提供产品选型和采购咨询。
                     </p>
                 </div>
 
@@ -344,6 +353,9 @@
                 <h3 class="mt-8 border-t pt-8 font-semibold">中自科技股份有限公司 · SINOTECH</h3>
                 <p class="mt-3 text-neutral-600 leading-relaxed">中自科技专注于催化材料与氢能装备。SUGITECH 与中自科技合作，为燃料电池、水电解和固体氧化物电池项目提供产品选型与采购咨询。选购催化剂时可注明载体及贵金属含量，选购反应器时可提供气体组成、流量和温度范围。</p>
                 <button onclick="showSinocat()" class="mt-5 text-sm font-semibold underline underline-offset-4">浏览中自科技产品 →</button>
+                <h3 class="mt-8 border-t pt-8 font-semibold">上海德欧隆电子科技有限公司 · SHDEOKSAN</h3>
+                <p class="mt-3 text-neutral-600 leading-relaxed">上海德欧隆提供燃料电池双极板用化学品，涵盖板件粘接、密封、石墨板微孔浸渍及表面清洗。</p>
+                <button onclick="showShdeoksan()" class="mt-5 text-sm font-semibold underline underline-offset-4">浏览德欧隆产品 →</button>
             </div>
         </section>
 
@@ -437,13 +449,14 @@
         </div>
     </footer>
 
-    <script src="assets/english.js?v=partners"></script>
+    <script src="assets/english.js?v=shdeoksan"></script>
     <script src="assets/language.js?v=en-default"></script>
     <script src="assets/ht/catalog.js"></script>
     <script src="assets/chonry/catalog.js"></script>
     <script src="assets/sinocat/catalog.js"></script>
+    <script src="assets/shdeoksan/catalog.js"></script>
     <script>
-        const productsData = [...htProducts, ...chonryProducts, ...sinocatProducts];
+        const productsData = [...htProducts, ...chonryProducts, ...sinocatProducts, ...shdeoksanProducts];
         let selectedCategory = 'materials';
 
         // RFQ Cart State
@@ -494,7 +507,8 @@
             ['cells', '电堆与单电池', [
                 ['高温电堆与系统', ['stack']],
                 ['科研电堆', ['research']],
-                ['SOFC 单电池与连接体涂层', ['sofc']]
+                ['SOFC 单电池与连接体涂层', ['sofc']],
+                ['双极板材料', ['plateMaterials']]
             ]],
             ['fixtures', '测试夹具', [
                 ['单电池与多池平行夹具', ['standard']],
@@ -521,12 +535,13 @@
             switchTab('products');
         }
 
+        function showShdeoksan() { openCatalog('cells', 'shdeoksan'); }
         function showSinocat() { openCatalog('materials', 'sinocat'); }
         function showChonry() { openCatalog('aux', 'chonry'); }
         function showTruqing() { openCatalog('cells', 'truqing'); }
 
         function renderCatalog(requested = selectedCategory) {
-            const catalogs = { all: productsData, sinocat: sinocatProducts, chonry: chonryProducts, truqing: htProducts };
+            const catalogs = { all: productsData, shdeoksan: shdeoksanProducts, sinocat: sinocatProducts, chonry: chonryProducts, truqing: htProducts };
             const brand = document.getElementById('brandFilter').value;
             const normalize = text => text.toLowerCase().replace(/[\s-]/g, '');
             const query = normalize(document.getElementById('productSearch').value);
@@ -622,7 +637,7 @@
                             </figure>`).join('')}
                         ${product.pages ? `
                             <div class="border-t pt-5">
-                                <h3 class="font-semibold">${product.folder === 'sinocat' ? tr('中自科技《氢能与燃料电池产品手册》') : tr('创锐泵业中文画册')} · ${tr('技术资料')}</h3>
+                                <h3 class="font-semibold">${tr(product.manual || (product.folder === 'sinocat' ? '中自科技《氢能与燃料电池产品手册》' : '创锐泵业中文画册'))} · ${tr('技术资料')}</h3>
                                 <p class="text-sm text-neutral-500 mt-2">${tr('打开原页查看各规格参数与产品图，具体配置以选型确认为准。')}</p>
                                 <div class="flex flex-wrap gap-2 mt-4">
                                     ${product.pages.map(n => `<a href="assets/${product.folder}/spec-${n}.webp" target="_blank" rel="noopener" class="rounded-full border px-4 py-2 text-sm hover:bg-neutral-100">${language === 'en' ? 'Page ' + n : '第 ' + n + ' 页'} ↗</a>`).join('')}
