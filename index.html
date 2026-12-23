@@ -191,31 +191,28 @@
 
             <aside class="max-w-7xl mx-auto px-6 pb-16" aria-label="合作伙伴">
                 <div class="flex flex-col lg:flex-row items-center gap-8 rounded-3xl border border-neutral-200 p-8 bg-white">
-                    <img src="assets/ht/truqing.png" class="w-48" alt="创氢能源 TRUQING ENERGY">
+                    <img src="assets/ht/truqing-white.png" class="w-48" alt="创氢能源 TRUQING ENERGY">
                     <div class="flex-1 text-center lg:text-left">
                         <p class="text-xs tracking-widest text-neutral-500">合作伙伴 · PARTNER</p>
                         <h2 class="mt-2 text-xl font-bold">常州创氢能源科技有限公司</h2>
-                        <p class="mt-2 text-sm leading-relaxed text-neutral-600">SUGITECH 代理销售创氢能源的高温质子交换膜燃料电池电堆、系统及测试夹具。</p>
                     </div>
-                    <button onclick="showTruqing()" class="rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:bg-neutral-700">查看代理产品 →</button>
+                    <button onclick="showTruqing()" class="rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:bg-neutral-700">查看产品 →</button>
                 </div>
                 <div class="mt-5 flex flex-col lg:flex-row items-center gap-8 rounded-3xl border border-neutral-200 p-8 bg-white">
                     <img src="assets/chonry/0.webp" class="w-48" alt="创锐 CHONRY">
                     <div class="flex-1 text-center lg:text-left">
                         <p class="text-xs tracking-widest text-neutral-500">合作伙伴 · PARTNER</p>
                         <h2 class="mt-2 text-xl font-bold">保定创锐泵业有限公司</h2>
-                        <p class="mt-2 text-sm leading-relaxed text-neutral-600">从实验室微量进样到生产线多通道灌装，创锐提供注射泵、蠕动泵、灌装系统及配套泵头与软管。</p>
                     </div>
-                    <button onclick="showChonry()" class="rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:bg-neutral-700">查看创锐产品 →</button>
+                    <button onclick="showChonry()" class="rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:bg-neutral-700">查看产品 →</button>
                 </div>
                 <div class="mt-5 flex flex-col lg:flex-row items-center gap-8 rounded-3xl border border-neutral-200 p-8 bg-white">
                     <img src="assets/sinocat/logo.webp" class="w-48" alt="中自科技">
                     <div class="flex-1 text-center lg:text-left">
                         <p class="text-xs tracking-widest text-neutral-500">合作伙伴 · PARTNER</p>
                         <h2 class="mt-2 text-xl font-bold">中自科技股份有限公司</h2>
-                        <p class="mt-2 text-sm leading-relaxed text-neutral-600">中自科技提供燃料电池与水电解用电催化剂、重整与尾气处理设备、SOFC 单电池及连接体防护涂层。</p>
                     </div>
-                    <button onclick="showSinocat()" class="rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:bg-neutral-700">查看中自产品 →</button>
+                    <button onclick="showSinocat()" class="rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:bg-neutral-700">查看产品 →</button>
                 </div>
             </aside>
         </section>
@@ -341,7 +338,7 @@
             <div class="max-w-4xl mx-auto px-6 mt-16">
                 <h2 class="text-2xl font-bold">合作伙伴</h2>
                 <h3 class="mt-6 font-semibold">常州创氢能源科技有限公司 · TRUQING ENERGY</h3>
-                <p class="mt-3 text-neutral-600 leading-relaxed">创氢能源专注于高温质子交换膜燃料电池（HT-PEMFC）技术。作为创氢能源的产品代理商，SUGITECH 提供从单电池测试夹具、科研电堆到风冷与液冷电堆及系统的产品选型与采购咨询。</p>
+                <p class="mt-3 text-neutral-600 leading-relaxed">创氢能源专注于高温质子交换膜燃料电池（HT-PEMFC）技术，产品包括单电池测试夹具、科研电堆以及风冷和液冷电堆与系统。</p>
                 <button onclick="showTruqing()" class="mt-5 text-sm font-semibold underline underline-offset-4">浏览创氢能源产品 →</button>
                 <h3 class="mt-8 border-t pt-8 font-semibold">保定创锐泵业有限公司 · CHONRY</h3>
                 <p class="mt-3 text-neutral-600 leading-relaxed">创锐泵业专注于流体传输与定量分配。SUGITECH 与创锐泵业合作，为实验室进样、设备供液和自动化灌装提供选型与采购咨询。选型时可提供介质、流量范围、通道数和控制接口要求。</p>
@@ -442,7 +439,7 @@
         </div>
     </footer>
 
-    <script src="assets/english.js"></script>
+    <script src="assets/english.js?v=partners"></script>
     <script src="assets/language.js"></script>
     <script src="assets/ht/catalog.js"></script>
     <script src="assets/chonry/catalog.js"></script>
@@ -632,7 +629,7 @@
                                 <div class="flex flex-wrap gap-2 mt-4">
                                     ${product.pages.map(n => `<a href="assets/${product.folder}/spec-${n}.webp" target="_blank" rel="noopener" class="rounded-full border px-4 py-2 text-sm hover:bg-neutral-100">${language === 'en' ? 'Page ' + n : '第 ' + n + ' 页'} ↗</a>`).join('')}
                                 </div>
-                            </div>` : `<p class="text-xs text-neutral-500">${tr('SUGITECH 代理销售 · 图片与参数来源于创氢能源 2026 产品手册')}</p>`}
+                            </div>` : `<p class="text-xs text-neutral-500">${tr('图片与参数来源于创氢能源 2026 产品手册')}</p>`}
                     </div>
                     <div class="lg:col-span-7">
                         <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">PRODUCT OVERVIEW</span>
