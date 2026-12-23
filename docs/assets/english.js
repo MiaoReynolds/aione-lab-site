@@ -3,7 +3,6 @@ const english = {
     "SUGITECH | 燃料电池与流体设备": "SUGITECH · Fuel Cells & Fluid Handling",
     "首页概览": "Home",
     "产品中心": "Products",
-    "BOP 辅机系统": "BOP Systems",
     "解决方案": "Applications",
     "关于我们": "About",
     "联系与询价": "Contact",
