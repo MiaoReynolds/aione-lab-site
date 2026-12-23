@@ -374,56 +374,15 @@
                         </div>
                     </div>
 
-                    <!-- Right: Direct Inquiry Form -->
                     <div class="lg:col-span-7 border border-neutral-200 rounded-3xl p-8 lg:p-12 bg-white shadow-sm">
-                        <h2 class="text-2xl font-bold tracking-tight text-neutral-900 mb-6">发送询价申请 (RFQ)</h2>
-                        
-                        <form onsubmit="handleInquirySubmit(event)" class="space-y-6">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                <div>
-                                    <label class="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2">您的姓名 *</label>
-                                    <input type="text" required placeholder="例如：张先生" class="w-full px-4 py-3 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors text-sm">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2">公司/机构名称 *</label>
-                                    <input type="text" required placeholder="例如：某某汽车/电堆科技公司" class="w-full px-4 py-3 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors text-sm">
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                <div>
-                                    <label class="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2">工作邮箱 *</label>
-                                    <input type="email" required placeholder="name@company.com" class="w-full px-4 py-3 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors text-sm">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2">联系电话 *</label>
-                                    <input type="tel" required placeholder="+86 138..." class="w-full px-4 py-3 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors text-sm">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2">需求零部件类型</label>
-                                <select id="inquiryComponentSelect" class="w-full px-4 py-3 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors text-sm bg-white">
-                                    <option value="General">综合咨询 / 多项采购</option>
-                                    <option value="stack">高温电堆、系统与科研电堆</option>
-                                    <option value="fixture">测试夹具</option>
-                                    <option value="catalyst">电催化剂</option>
-                                    <option value="sofc">SOFC 电池与涂层</option>
-                                    <option value="bop">反应器与气体预热系统</option>
-                                    <option value="pump">注射泵、蠕动泵与专用泵</option>
-                                    <option value="filling">灌装系统、泵头与配件</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2">详细规格或采购需求描述</label>
-                                <textarea rows="4" placeholder="请填写具体技术指标（如功率、介质温度、工作压力、预期采购量等）..." class="w-full px-4 py-3 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors text-sm"></textarea>
-                            </div>
-
-                            <button type="submit" class="w-full py-4 bg-black text-white text-xs uppercase tracking-widest font-semibold rounded-xl hover:bg-neutral-800 transition-all shadow-md">
-                                提交需求清单 (Submit Request)
-                            </button>
-                        </form>
+                        <h2 class="text-2xl font-bold tracking-tight text-neutral-900">产品询价申请（RFQ）</h2>
+                        <p class="mt-4 text-sm text-neutral-600 leading-relaxed">请在 Google 表单中填写联系方式、产品型号和预计采购数量。点击表单底部的「提交」后，销售团队即可收到您的需求。</p>
+                        <p id="rfqSelection" class="mt-5 text-sm text-neutral-700 break-words" hidden></p>
+                        <a id="rfqFormLink" href="https://docs.google.com/forms/d/e/1FAIpQLSe3ovOMZuX3Gf6-ff4ta7ptr_KXwiEKnKdSTAJpw-0s6yvD_Q/viewform" target="_blank" rel="noopener noreferrer"
+                           class="mt-7 flex items-center justify-center gap-3 rounded-xl bg-black py-4 text-sm font-semibold text-white hover:bg-neutral-800">
+                            填写询价表 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                        <p class="mt-4 text-xs text-neutral-500 leading-relaxed">表单将在新标签页打开，无需登录 Google。若无法打开，请发邮件至 <a class="underline" href="mailto:sales@sugitechfc.com">sales@sugitechfc.com</a>。</p>
                     </div>
                 </div>
             </div>
@@ -450,7 +409,7 @@
 
             <div class="pt-6 border-t border-neutral-200">
                 <button onclick="closeRFQDrawer(); switchTab('contact');" class="w-full py-3.5 bg-black text-white text-xs uppercase tracking-widest font-semibold rounded-xl hover:bg-neutral-800 transition-all">
-                    前往提交询价表单
+                    查看清单并前往询价
                 </button>
             </div>
         </div>
@@ -721,6 +680,7 @@
         }
 
         function updateRFQBadge() {
+            updateInquiryLink();
             const badge = document.getElementById('rfqBadge');
             if (rfqCart.length > 0) {
                 badge.innerText = rfqCart.length;
@@ -773,11 +733,15 @@
             }, 2500);
         }
 
-        // Contact Form Handle
-        function handleInquirySubmit(e) {
-            e.preventDefault();
-            showToast('询价申请提交成功！我们的工程师将尽快回复您。');
-            e.target.reset();
+        // Public Google Forms prefill link. Only product names are included.
+        const formLink = document.getElementById('rfqFormLink');
+        const formBase = formLink.href;
+        function updateInquiryLink() {
+            const selection = document.getElementById('rfqSelection');
+            const names = rfqCart.map(item => item.name).join('；');
+            selection.hidden = !names;
+            selection.textContent = names ? '以下产品将自动填入表单，请补充数量。' + names : '';
+            formLink.href = names ? formBase + '?usp=pp_url&entry.1584651241=' + encodeURIComponent(names) : formBase;
         }
 
         // Mobile Nav Toggle
