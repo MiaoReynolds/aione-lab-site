@@ -281,6 +281,9 @@
                     <!-- Filter Tabs -->
                     <div class="mt-8 flex flex-wrap justify-center gap-2" id="categoryFilters">
                         <button onclick="filterProducts('all')" class="filter-btn active px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-900 bg-neutral-900 text-white transition-all">全部组件</button>
+                        <button onclick="filterProducts('stack')" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">高温电堆与系统</button>
+                        <button onclick="filterProducts('fixture')" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">测试夹具</button>
+                        <button onclick="filterProducts('research')" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">科研电堆</button>
                         <button onclick="filterProducts('ccm')" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">CCM/膜电极</button>
                         <button onclick="filterProducts('bipolar')" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">双极板</button>
                         <button onclick="filterProducts('bop')" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">BOP辅机零部件</button>
@@ -573,9 +576,11 @@
         </div>
     </footer>
 
+    <script src="assets/ht/catalog.js"></script>
     <script>
         // Data Structure for Fuel Cell Products & BOP Components
         const productsData = [
+            ...htProducts,
             {
                 id: 'ccm-01',
                 category: 'ccm',
@@ -787,7 +792,7 @@
             const container = document.getElementById('homeProductGrid');
             if (!container) return;
 
-            const items = productsData.slice(0, 3);
+            const items = [productsData.find(p => p.category === 'ccm'), htProducts[0], htProducts.find(p => p.category === 'fixture')];
             container.innerHTML = items.map(p => createTeslaCardHTML(p)).join('');
         }
 
@@ -830,7 +835,8 @@
                             </div>
                         </div>
 
-                        <!-- Product Title -->
+                        ${p.photos ? `<img loading="lazy" class="w-full h-48 object-contain bg-neutral-50 rounded-xl mb-4" src="assets/ht/${Object.keys(p.photos)[0]}.webp" alt="${p.name} · ${Object.values(p.photos)[0]}">
+                        <p class="text-xs text-neutral-500 mb-3">${Object.values(p.photos)[0]}</p>` : ''}
                         <h3 class="text-xl font-bold tracking-tight text-neutral-900 group-hover:text-black transition-colors">${p.name}</h3>
                         <p class="text-xs text-neutral-400 font-mono mt-1">${p.subtitle}</p>
 
@@ -871,7 +877,14 @@
             const container = document.getElementById('productDetailContainer');
             container.innerHTML = `
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                    <!-- Left Visual Canvas Graphic -->
+                    ${product.photos ? `<div class="lg:col-span-5 space-y-5">
+                        ${Object.entries(product.photos).map(([file,label]) => `
+                            <figure>
+                                <img class="w-full max-h-80 object-contain rounded-xl bg-neutral-50" src="assets/ht/${file}.webp" alt="${product.name} · ${label}">
+                                <figcaption class="text-sm text-neutral-600 mt-2">${label}</figcaption>
+                            </figure>`).join('')}
+                        <p class="text-xs text-neutral-500">图片与参数来源 · 创氢能源 2026 产品手册</p>
+                    </div>` : `
                     <div class="lg:col-span-5 bg-neutral-900 rounded-2xl p-10 text-white flex flex-col justify-between h-[380px] relative overflow-hidden">
                         <div class="absolute inset-0 opacity-20">
                             <svg class="w-full h-full text-white" viewBox="0 0 200 200">
@@ -893,7 +906,7 @@
                         </div>
                     </div>
 
-                    <!-- Right Specs & Information -->
+                    `}
                     <div class="lg:col-span-7">
                         <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">PRODUCT OVERVIEW</span>
                         <h1 class="text-3xl font-extrabold text-neutral-900 mt-1">${product.name}</h1>
@@ -901,7 +914,7 @@
 
                         <div class="mt-8">
                             <h4 class="text-xs font-bold uppercase tracking-widest text-neutral-400 mb-4">技术参数与指标 (Technical Specifications)</h4>
-                            <div class="grid grid-cols-2 gap-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 ${product.specs.map(s => `
                                     <div class="bg-neutral-50 p-4 rounded-xl border border-neutral-100">
                                         <p class="text-[10px] font-bold uppercase tracking-wider text-neutral-400">${s.key}</p>
@@ -915,9 +928,10 @@
                             <button onclick="addToRFQ('${product.id}')" class="px-8 py-3.5 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-neutral-800 transition-all shadow-md">
                                 加入 RFQ 询价清单
                             </button>
+                            ${product.photos ? `<a class="px-8 py-3.5 border border-neutral-300 text-xs font-semibold rounded-full" href="mailto:sales@sugitechfc.com?subject=${encodeURIComponent('询价 · '+product.name)}">邮件询价</a>` : `
                             <button onclick="switchTab('contact'); document.getElementById('inquiryComponentSelect').value='${product.category.toUpperCase()}'" class="px-8 py-3.5 border border-neutral-300 text-neutral-800 text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-neutral-50 transition-all">
                                 直接索取 CAD / 图纸样品
-                            </button>
+                            </button>`}
                         </div>
                     </div>
                 </div>
