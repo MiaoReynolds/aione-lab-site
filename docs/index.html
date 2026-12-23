@@ -78,17 +78,17 @@
 
     <!-- Top Header Navigation (Tesla Style Minimal Bar) -->
     <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-neutral-100 transition-all duration-300" id="mainHeader">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-20 flex items-center justify-between">
             <!-- Brand Logo -->
-            <a href="#" onclick="switchTab('home')" class="flex items-center space-x-3 group">
-                <div class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center text-xs font-bold tracking-tighter transition-transform group-hover:scale-105">
+            <a href="#" onclick="switchTab('home')" class="flex items-center space-x-1 sm:space-x-3 group">
+                <div class="hidden min-[375px]:flex w-8 h-8 rounded-full bg-black text-white items-center justify-center text-xs font-bold tracking-tighter transition-transform group-hover:scale-105">
                     H2
                 </div>
-                <span class="text-xl font-bold tracking-widest text-black uppercase">SUGITECH</span>
+                <span class="text-base sm:text-xl font-bold tracking-widest text-black uppercase">SUGITECH</span>
             </a>
 
             <!-- Horizontal Desktop Navigation Tabs -->
-            <nav class="hidden md:flex items-center space-x-10 text-sm tracking-wide text-neutral-500 font-medium">
+            <nav class="hidden xl:flex items-center space-x-6 text-sm tracking-wide text-neutral-500 font-medium">
                 <button onclick="switchTab('home')" id="tab-home" class="tab-btn active py-2 hover:text-black">首页概览</button>
                 <button onclick="openCatalog()" id="tab-products" class="tab-btn py-2 hover:text-black">产品中心</button>
                 <button onclick="openCatalog('aux')" id="tab-bop" class="tab-btn py-2 hover:text-black">BOP 辅机系统</button>
@@ -98,7 +98,11 @@
             </nav>
 
             <!-- Actions / RFQ Drawer Trigger -->
-            <div class="flex items-center space-x-4">
+            <div class="flex items-center space-x-1 sm:space-x-3">
+                <select id="languageSelect" aria-label="语言 / Language" onchange="setLanguage(this.value)" class="rounded-full border border-neutral-300 bg-white py-2 pl-2 sm:pl-3 text-xs font-semibold cursor-pointer focus:ring-2 focus:ring-neutral-400">
+                    <option lang="zh-CN" value="zh">中文</option>
+                    <option lang="en" value="en">English</option>
+                </select>
                 <button onclick="openRFQDrawer()" class="relative p-2.5 rounded-full hover:bg-neutral-100 transition-colors text-neutral-800" title="询价清单">
                     <i class="fa-solid fa-list-check text-lg"></i>
                     <span id="rfqBadge" class="hidden absolute -top-1 -right-1 bg-black text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
@@ -107,14 +111,14 @@
                     索取样品 / RFQ
                 </button>
                 <!-- Mobile Menu Button -->
-                <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-neutral-800">
+                <button onclick="toggleMobileMenu()" class="xl:hidden p-2 text-neutral-800">
                     <i class="fa-solid fa-bars text-xl" id="mobileMenuIcon"></i>
                 </button>
             </div>
         </div>
 
         <!-- Mobile Navigation Menu Dropdown -->
-        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-neutral-200 px-6 py-4 space-y-3">
+        <div id="mobileMenu" class="hidden xl:hidden bg-white border-b border-neutral-200 px-6 py-4 space-y-3">
             <button onclick="switchTab('home'); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-neutral-800 border-b border-neutral-100">首页概览</button>
             <button onclick="openCatalog(); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-neutral-800 border-b border-neutral-100">产品中心</button>
             <button onclick="openCatalog('aux'); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-neutral-800 border-b border-neutral-100">BOP 辅机系统</button>
@@ -438,6 +442,8 @@
         </div>
     </footer>
 
+    <script src="assets/english.js"></script>
+    <script src="assets/language.js"></script>
     <script src="assets/ht/catalog.js"></script>
     <script src="assets/chonry/catalog.js"></script>
     <script src="assets/sinocat/catalog.js"></script>
@@ -449,10 +455,7 @@
         let rfqCart = [];
 
         // DOM Loaded Init
-        document.addEventListener('DOMContentLoaded', () => {
-            renderHomeProducts();
-            renderCatalog();
-        });
+        document.addEventListener('DOMContentLoaded', initLanguage);
 
         // Tab Switching Handler
         function switchTab(tabId) {
@@ -532,7 +535,7 @@
             const brand = document.getElementById('brandFilter').value;
             const normalize = text => text.toLowerCase().replace(/[\s-]/g, '');
             const query = normalize(document.getElementById('productSearch').value);
-            const matches = catalogs[brand].filter(p => normalize([p.name, p.subtitle, p.aliases,
+            const matches = catalogs[brand].filter(p => normalize([p.name, p.subtitle, p.aliases, english[p.name], english[p.badge], english[p.subtitle],
                 ['STE-011-004','single25'].includes(p.id) ? '高温膜电极 MEA' : '',
                 ...p.specs.filter(s => ['型号','系列','脚踏开关','管路','定位'].includes(s.key)).map(s => s.key + s.val)
             ].join(' ')).includes(query));
@@ -549,17 +552,18 @@
                 <button type="button" aria-pressed="${id === selectedCategory}" aria-controls="fullProductGrid"
                     onclick="renderCatalog('${id}')" ${count ? '' : 'disabled'}
                     class="rounded-xl py-4 px-1 font-semibold text-sm transition-colors disabled:opacity-40 ${id === selectedCategory ? 'bg-neutral-900 text-white' : 'text-neutral-700 hover:bg-white'}">
-                    ${title} <span class="text-xs opacity-70">${count}</span>
+                    ${tr(title)} <span class="text-xs opacity-70">${count}</span>
                 </button>`).join('');
             document.getElementById('fullProductGrid').innerHTML = active ? active.rows.map(({label,items}) => `
                 <section>
-                    <h2 class="text-xl font-bold mb-5">${label} <span class="text-sm font-normal text-neutral-500 ml-2">${items.length} 款</span></h2>
+                    <h2 class="text-xl font-bold mb-5">${tr(label)} <span class="text-sm font-normal text-neutral-500 ml-2">${items.length} ${language === 'en' ? (items.length === 1 ? 'item' : 'items') : '款'}</span></h2>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">${items.map(createTeslaCardHTML).join('')}</div>
-                </section>`).join('') : '<p class="text-center text-neutral-500">未找到匹配产品，请更换关键词或选择全部品牌。</p>';
+                </section>`).join('') : `<p class="text-center text-neutral-500">${tr('未找到匹配产品，请更换关键词或选择全部品牌。')}</p>`;
         }
 
         // Generate Tesla-style Liftable Product Card HTML
         function createTeslaCardHTML(p) {
+            p = localizedProduct(p);
             return `
                 <div class="tesla-card bg-white border border-neutral-200 rounded-3xl p-8 flex flex-col justify-between cursor-pointer group" onclick="openProductDetail('${p.id}')">
                     <div>
@@ -594,10 +598,10 @@
                     <!-- Card Bottom Trigger -->
                     <div class="mt-8 pt-4 flex items-center justify-between">
                         <span class="text-xs font-semibold tracking-wider uppercase text-black group-hover:underline flex items-center gap-2">
-                            了解详细规格 <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            ${tr('了解详细规格')} <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </span>
                         
-                        <button onclick="event.stopPropagation(); addToRFQ('${p.id}')" class="p-2 text-neutral-400 hover:text-black hover:bg-neutral-100 rounded-full transition-colors" title="加入询价">
+                        <button onclick="event.stopPropagation(); addToRFQ('${p.id}')" class="p-2 text-neutral-400 hover:text-black hover:bg-neutral-100 rounded-full transition-colors" title="${tr('加入询价')}">
                             <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
@@ -606,10 +610,12 @@
         }
 
         // Open Product Detail Page
-        function openProductDetail(productId) {
-            const product = productsData.find(p => p.id === productId);
+        function openProductDetail(productId, navigate = true) {
+            detailId = productId;
+            let product = productsData.find(p => p.id === productId);
             if (!product) return;
 
+            product = localizedProduct(product);
             const container = document.getElementById('productDetailContainer');
             container.innerHTML = `
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -621,12 +627,12 @@
                             </figure>`).join('')}
                         ${product.pages ? `
                             <div class="border-t pt-5">
-                                <h3 class="font-semibold">${product.folder === 'sinocat' ? '中自科技《氢能与燃料电池产品手册》' : '创锐泵业中文画册'} · 技术资料</h3>
-                                <p class="text-sm text-neutral-500 mt-2">打开原页查看各规格参数与产品图，具体配置以选型确认为准。</p>
+                                <h3 class="font-semibold">${product.folder === 'sinocat' ? tr('中自科技《氢能与燃料电池产品手册》') : tr('创锐泵业中文画册')} · ${tr('技术资料')}</h3>
+                                <p class="text-sm text-neutral-500 mt-2">${tr('打开原页查看各规格参数与产品图，具体配置以选型确认为准。')}</p>
                                 <div class="flex flex-wrap gap-2 mt-4">
-                                    ${product.pages.map(n => `<a href="assets/${product.folder}/spec-${n}.webp" target="_blank" rel="noopener" class="rounded-full border px-4 py-2 text-sm hover:bg-neutral-100">第 ${n} 页 ↗</a>`).join('')}
+                                    ${product.pages.map(n => `<a href="assets/${product.folder}/spec-${n}.webp" target="_blank" rel="noopener" class="rounded-full border px-4 py-2 text-sm hover:bg-neutral-100">${language === 'en' ? 'Page ' + n : '第 ' + n + ' 页'} ↗</a>`).join('')}
                                 </div>
-                            </div>` : '<p class="text-xs text-neutral-500">SUGITECH 代理销售 · 图片与参数来源于创氢能源 2026 产品手册</p>'}
+                            </div>` : `<p class="text-xs text-neutral-500">${tr('SUGITECH 代理销售 · 图片与参数来源于创氢能源 2026 产品手册')}</p>`}
                     </div>
                     <div class="lg:col-span-7">
                         <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">PRODUCT OVERVIEW</span>
@@ -634,7 +640,7 @@
                         <p class="mt-4 text-sm text-neutral-600 font-light leading-relaxed">${product.description}</p>
 
                         <div class="mt-8">
-                            <h4 class="text-xs font-bold uppercase tracking-widest text-neutral-400 mb-4">技术参数与指标 (Technical Specifications)</h4>
+                            <h4 class="text-xs font-bold uppercase tracking-widest text-neutral-400 mb-4">${tr('技术参数与指标 (Technical Specifications)')}</h4>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 ${product.specs.map(s => `
                                     <div class="bg-neutral-50 p-4 rounded-xl border border-neutral-100">
@@ -647,15 +653,15 @@
 
                         <div class="mt-10 flex flex-wrap gap-4">
                             <button onclick="addToRFQ('${product.id}')" class="px-8 py-3.5 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-neutral-800 transition-all shadow-md">
-                                加入 RFQ 询价清单
+                                ${tr('加入 RFQ 询价清单')}
                             </button>
-                            <a class="px-8 py-3.5 border border-neutral-300 text-xs font-semibold rounded-full" href="mailto:sales@sugitechfc.com?subject=${encodeURIComponent('询价 · '+product.name)}">邮件询价</a>
+                            <a class="px-8 py-3.5 border border-neutral-300 text-xs font-semibold rounded-full" href="mailto:sales@sugitechfc.com?subject=${encodeURIComponent((language === 'en' ? 'RFQ · ' : '询价 · ')+product.name)}">${tr('邮件询价')}</a>
                         </div>
                     </div>
                 </div>
             `;
 
-            switchTab('product-detail');
+            if (navigate) switchTab('product-detail');
         }
 
         // RFQ Drawer Handlers
@@ -667,9 +673,9 @@
                 rfqCart.push(product);
                 updateRFQBadge();
                 renderRFQList();
-                showToast(`已添加 [${product.name}] 至询价单`);
+                showToast(language === 'en' ? `Added ${tr(product.name)} to your quote list` : `已添加 [${product.name}] 至询价单`);
             } else {
-                showToast(`该零部件已在询价单中`);
+                showToast(`${tr('该零部件已在询价单中')}`);
             }
         }
 
@@ -693,15 +699,15 @@
         function renderRFQList() {
             const list = document.getElementById('rfqItemsList');
             if (rfqCart.length === 0) {
-                list.innerHTML = `<p class="text-sm text-neutral-400 font-light text-center py-8">您的询价清单为空，点击产品卡片上的“+ 询价”添加。</p>`;
+                list.innerHTML = `<p class="text-sm text-neutral-400 font-light text-center py-8">${tr('您的询价清单为空，点击产品卡片上的“+ 询价”添加。')}</p>`;
                 return;
             }
 
             list.innerHTML = rfqCart.map(item => `
                 <div class="flex items-center justify-between p-4 bg-neutral-50 rounded-2xl border border-neutral-100">
                     <div>
-                        <p class="text-xs font-bold text-neutral-900">${item.name}</p>
-                        <p class="text-[10px] text-neutral-400">${item.badge}</p>
+                        <p class="text-xs font-bold text-neutral-900">${tr(item.name)}</p>
+                        <p class="text-[10px] text-neutral-400">${tr(item.badge)}</p>
                     </div>
                     <button onclick="removeFromRFQ('${item.id}')" class="text-neutral-400 hover:text-red-500 p-2 text-xs">
                         <i class="fa-solid fa-trash"></i>
@@ -738,9 +744,9 @@
         const formBase = formLink.href;
         function updateInquiryLink() {
             const selection = document.getElementById('rfqSelection');
-            const names = rfqCart.map(item => item.name).join('；');
+            const names = rfqCart.map(item => tr(item.name)).join(language === 'en' ? ', ' : '；');
             selection.hidden = !names;
-            selection.textContent = names ? '以下产品将自动填入表单，请补充数量。' + names : '';
+            selection.textContent = names ? tr('以下产品将自动填入表单，请补充数量。') + names : '';
             formLink.href = names ? formBase + '?usp=pp_url&entry.1584651241=' + encodeURIComponent(names) : formBase;
         }
 
