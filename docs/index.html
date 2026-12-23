@@ -197,12 +197,24 @@
                 </div>
 
                 <div class="mt-16 text-center">
-                    <button onclick="switchTab('products')" class="inline-flex items-center space-x-2 text-sm font-semibold tracking-wider text-black uppercase hover:opacity-70 transition-opacity">
-                        <span>查看全部 5 大类产品线</span>
+                    <button onclick="switchTab('products'); document.querySelector('.filter-btn').click()" class="inline-flex items-center space-x-2 text-sm font-semibold tracking-wider text-black uppercase hover:opacity-70 transition-opacity">
+                        <span>查看全部产品</span>
                         <i class="fa-solid fa-arrow-right text-xs"></i>
                     </button>
                 </div>
             </div>
+
+            <aside class="max-w-7xl mx-auto px-6 pb-16" aria-label="合作伙伴">
+                <div class="flex flex-col lg:flex-row items-center gap-8 rounded-3xl border border-neutral-200 p-8 bg-white">
+                    <img src="assets/ht/truqing.png" class="w-48" alt="创氢能源 TRUQING ENERGY">
+                    <div class="flex-1 text-center lg:text-left">
+                        <p class="text-xs tracking-widest text-neutral-500">合作伙伴 · PARTNER</p>
+                        <h2 class="mt-2 text-xl font-bold">常州创氢能源科技有限公司</h2>
+                        <p class="mt-2 text-sm leading-relaxed text-neutral-600">SUGITECH 代理销售创氢能源的高温质子交换膜燃料电池电堆、系统及测试夹具。</p>
+                    </div>
+                    <button onclick="showTruqing()" class="rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:bg-neutral-700">查看代理产品 →</button>
+                </div>
+            </aside>
 
             <!-- Minimalist Tech Feature Section -->
             <div class="bg-neutral-50 border-y border-neutral-100 py-24">
@@ -281,6 +293,7 @@
                     <!-- Filter Tabs -->
                     <div class="mt-8 flex flex-wrap justify-center gap-2" id="categoryFilters">
                         <button onclick="filterProducts('all')" class="filter-btn active px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-900 bg-neutral-900 text-white transition-all">全部组件</button>
+                        <button id="truqingFilter" onclick="filterProducts('truqing')" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">创氢能源代理产品</button>
                         <button onclick="filterProducts('stack')" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">高温电堆与系统</button>
                         <button onclick="filterProducts('fixture')" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">测试夹具</button>
                         <button onclick="filterProducts('research')" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">科研电堆</button>
@@ -443,6 +456,12 @@
                         <p class="text-xs text-neutral-400 uppercase tracking-widest mt-2">出厂零缺陷合格率</p>
                     </div>
                 </div>
+            </div>
+            <div class="max-w-4xl mx-auto px-6 mt-16">
+                <h2 class="text-2xl font-bold">合作伙伴</h2>
+                <h3 class="mt-6 font-semibold">常州创氢能源科技有限公司 · TRUQING ENERGY</h3>
+                <p class="mt-3 text-neutral-600 leading-relaxed">创氢能源专注于高温质子交换膜燃料电池（HT-PEMFC）技术。作为创氢能源的产品代理商，SUGITECH 提供从单电池测试夹具、科研电堆到风冷与液冷电堆及系统的产品选型与采购咨询。</p>
+                <button onclick="showTruqing()" class="mt-5 text-sm font-semibold underline underline-offset-4">浏览创氢能源产品 →</button>
             </div>
         </section>
 
@@ -801,11 +820,16 @@
             const container = document.getElementById('fullProductGrid');
             if (!container) return;
 
-            const filtered = category === 'all' 
+            const filtered = category === 'truqing' ? htProducts : category === 'all'
                 ? productsData 
                 : productsData.filter(p => p.category === category);
 
             container.innerHTML = filtered.map(p => createTeslaCardHTML(p)).join('');
+        }
+
+        function showTruqing() {
+            switchTab('products');
+            document.getElementById('truqingFilter').click();
         }
 
         // Filter Buttons Click
@@ -883,7 +907,7 @@
                                 <img class="w-full max-h-80 object-contain rounded-xl bg-neutral-50" src="assets/ht/${file}.webp" alt="${product.name} · ${label}">
                                 <figcaption class="text-sm text-neutral-600 mt-2">${label}</figcaption>
                             </figure>`).join('')}
-                        <p class="text-xs text-neutral-500">图片与参数来源 · 创氢能源 2026 产品手册</p>
+                        <p class="text-xs text-neutral-500">SUGITECH 代理销售 · 图片与参数来源于创氢能源 2026 产品手册</p>
                     </div>` : `
                     <div class="lg:col-span-5 bg-neutral-900 rounded-2xl p-10 text-white flex flex-col justify-between h-[380px] relative overflow-hidden">
                         <div class="absolute inset-0 opacity-20">
