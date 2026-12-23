@@ -223,6 +223,15 @@
                     </div>
                     <button onclick="showChonry()" class="rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:bg-neutral-700">查看创锐产品 →</button>
                 </div>
+                <div class="mt-5 flex flex-col lg:flex-row items-center gap-8 rounded-3xl border border-neutral-200 p-8 bg-white">
+                    <img src="assets/sinocat/logo.webp" class="w-48" alt="中自科技">
+                    <div class="flex-1 text-center lg:text-left">
+                        <p class="text-xs tracking-widest text-neutral-500">合作伙伴 · PARTNER</p>
+                        <h2 class="mt-2 text-xl font-bold">中自科技股份有限公司</h2>
+                        <p class="mt-2 text-sm leading-relaxed text-neutral-600">中自科技提供燃料电池与水电解用电催化剂、重整与尾气处理设备、SOFC 单电池及连接体防护涂层。</p>
+                    </div>
+                    <button onclick="showSinocat()" class="rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:bg-neutral-700">查看中自产品 →</button>
+                </div>
             </aside>
         </section>
 
@@ -242,10 +251,13 @@
                         <button onclick="filterProducts('all', this)" class="filter-btn active px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-900 bg-neutral-900 text-white transition-all">全部产品</button>
                         <button id="truqingFilter" onclick="filterProducts('truqing', this)" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">创氢能源代理产品</button>
                         <button id="chonryFilter" onclick="filterProducts('chonry', this)" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">创锐泵业产品</button>
+                        <button id="sinocatFilter" onclick="filterProducts('sinocat', this)" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">中自科技产品</button>
                         <button onclick="filterProducts('stack', this)" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">高温电堆与系统</button>
                         <button onclick="filterProducts('fixture', this)" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">测试夹具</button>
                         <button onclick="filterProducts('research', this)" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">科研电堆</button>
                         <button onclick="filterProducts('ccm', this)" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">CCM/膜电极</button>
+                        <button onclick="filterProducts('catalyst', this)" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">电催化剂</button>
+                        <button onclick="filterProducts('sofc', this)" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">SOFC 电池与涂层</button>
                         <button onclick="filterProducts('bipolar', this)" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">双极板</button>
                         <button onclick="filterProducts('bop', this)" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">BOP辅机零部件</button>
                         <button onclick="filterProducts('testbench', this)" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-neutral-200 text-neutral-600 hover:border-neutral-900 transition-all">测试平台</button>
@@ -419,6 +431,9 @@
                 <h3 class="mt-8 border-t pt-8 font-semibold">保定创锐泵业有限公司 · CHONRY</h3>
                 <p class="mt-3 text-neutral-600 leading-relaxed">创锐泵业专注于流体传输与定量分配。SUGITECH 与创锐泵业合作，为实验室进样、设备供液和自动化灌装提供选型与采购咨询。选型时可提供介质、流量范围、通道数和控制接口要求。</p>
                 <button onclick="showChonry()" class="mt-5 text-sm font-semibold underline underline-offset-4">浏览创锐泵业产品 →</button>
+                <h3 class="mt-8 border-t pt-8 font-semibold">中自科技股份有限公司 · SINOTECH</h3>
+                <p class="mt-3 text-neutral-600 leading-relaxed">中自科技专注于催化材料与氢能装备。SUGITECH 与中自科技合作，为燃料电池、水电解和固体氧化物电池项目提供产品选型与采购咨询。选购催化剂时可注明载体及贵金属含量，选购反应器时可提供气体组成、流量和温度范围。</p>
+                <button onclick="showSinocat()" class="mt-5 text-sm font-semibold underline underline-offset-4">浏览中自科技产品 →</button>
             </div>
         </section>
 
@@ -554,6 +569,7 @@
 
     <script src="assets/ht/catalog.js"></script>
     <script src="assets/chonry/catalog.js"></script>
+    <script src="assets/sinocat/catalog.js"></script>
     <script>
         // Data Structure for Fuel Cell Products & BOP Components
         const productsData = [
@@ -720,7 +736,7 @@
             }
         ];
 
-        productsData.push(...chonryProducts);
+        productsData.push(...chonryProducts, ...sinocatProducts);
         let selectedCategory = 'all';
 
         // RFQ Cart State
@@ -781,15 +797,19 @@
             const container = document.getElementById('fullProductGrid');
             if (!container) return;
 
-            const filtered = category === 'chonry' ? chonryProducts : category === 'truqing' ? htProducts : category === 'all'
-                ? productsData 
-                : productsData.filter(p => p.category === category);
+            const catalogs = { all: productsData, sinocat: sinocatProducts, chonry: chonryProducts, truqing: htProducts };
+            const filtered = catalogs[category] ?? productsData.filter(p => p.category === category);
 
             const normalize = text => text.toLowerCase().replace(/[\s-]/g, '');
             const query = normalize(document.getElementById('productSearch').value || '');
-            const matches = filtered.filter(p => normalize([p.name, p.subtitle, ...p.specs.filter(s => ['型号', '系列', '脚踏开关', '管路', '定位'].includes(s.key)).map(s => s.key + s.val)].join(' ')).includes(query));
+            const matches = filtered.filter(p => normalize([p.name, p.subtitle, p.aliases, ...p.specs.filter(s => ['型号', '系列', '脚踏开关', '管路', '定位'].includes(s.key)).map(s => s.key + s.val)].join(' ')).includes(query));
             container.innerHTML = matches.map(createTeslaCardHTML).join('') ||
                 '<p class="col-span-full text-center text-neutral-500">当前分类未找到匹配产品，请切换到全部产品或更换关键词。</p>';
+        }
+
+        function showSinocat() {
+            switchTab('products');
+            document.getElementById('sinocatFilter').click();
         }
 
         function showChonry() {
@@ -881,10 +901,10 @@
                             </figure>`).join('')}
                         ${product.pages ? `
                             <div class="border-t pt-5">
-                                <h3 class="font-semibold">创锐泵业中文画册 · 技术资料</h3>
+                                <h3 class="font-semibold">${product.folder === 'sinocat' ? '中自科技《氢能与燃料电池产品手册》' : '创锐泵业中文画册'} · 技术资料</h3>
                                 <p class="text-sm text-neutral-500 mt-2">打开原页查看各规格参数与产品图，具体配置以选型确认为准。</p>
                                 <div class="flex flex-wrap gap-2 mt-4">
-                                    ${product.pages.map(n => `<a href="assets/chonry/spec-${n}.webp" target="_blank" rel="noopener" class="rounded-full border px-4 py-2 text-sm hover:bg-neutral-100">第 ${n} 页 ↗</a>`).join('')}
+                                    ${product.pages.map(n => `<a href="assets/${product.folder}/spec-${n}.webp" target="_blank" rel="noopener" class="rounded-full border px-4 py-2 text-sm hover:bg-neutral-100">第 ${n} 页 ↗</a>`).join('')}
                                 </div>
                             </div>` : '<p class="text-xs text-neutral-500">SUGITECH 代理销售 · 图片与参数来源于创氢能源 2026 产品手册</p>'}
                     </div>` : `
