@@ -91,7 +91,7 @@
             <nav class="hidden xl:flex items-center space-x-6 text-sm tracking-wide text-neutral-500 font-medium">
                 <button onclick="switchTab('home')" id="tab-home" class="tab-btn active py-2 hover:text-black">首页概览</button>
                 <button onclick="openCatalog()" id="tab-products" class="tab-btn py-2 hover:text-black">产品中心</button>
-                <button onclick="switchTab('solutions')" id="tab-solutions" class="tab-btn py-2 hover:text-black">解决方案</button>
+                <button onclick="switchTab('service')" id="tab-service" class="tab-btn py-2 hover:text-black">服务</button>
                 <button onclick="switchTab('about')" id="tab-about" class="tab-btn py-2 hover:text-black">关于我们</button>
                 <button onclick="switchTab('contact')" id="tab-contact" class="tab-btn py-2 hover:text-black">联系与询价</button>
             </nav>
@@ -120,7 +120,7 @@
         <div id="mobileMenu" class="hidden xl:hidden bg-white border-b border-neutral-200 px-6 py-4 space-y-3">
             <button onclick="switchTab('home'); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-neutral-800 border-b border-neutral-100">首页概览</button>
             <button onclick="openCatalog(); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-neutral-800 border-b border-neutral-100">产品中心</button>
-            <button onclick="switchTab('solutions'); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-neutral-800 border-b border-neutral-100">解决方案</button>
+            <button onclick="switchTab('service'); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-neutral-800 border-b border-neutral-100">服务</button>
             <button onclick="switchTab('about'); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-neutral-800 border-b border-neutral-100">关于我们</button>
             <button onclick="switchTab('contact'); toggleMobileMenu()" class="block w-full text-left py-2 text-base font-medium text-neutral-800">联系与询价</button>
         </div>
@@ -270,60 +270,14 @@
             </div>
         </section>
 
-        <!-- PAGE 4: SOLUTIONS PAGE VIEW -->
-        <section id="page-solutions" class="page-content hidden py-16">
+        <!-- PAGE 4: SERVICE -->
+        <section id="page-service" class="page-content hidden py-16">
             <div class="max-w-7xl mx-auto px-6">
-                <div class="text-center max-w-3xl mx-auto mb-16">
-                    <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">APPLICATIONS & SOLUTIONS</span>
-                    <h1 class="text-4xl font-extrabold tracking-tight text-neutral-900 mt-2">产品应用与选型</h1>
-                    <p class="mt-4 text-neutral-500 font-light text-base">
-                        根据实验对象、工作温度和流量要求，选择电池、材料与流体设备。
-                    </p>
+                <div class="max-w-3xl mx-auto text-center mb-12">
+                    <h1 class="text-4xl font-extrabold tracking-tight">燃料电池技术服务</h1>
+                    <p class="mt-5 leading-relaxed text-neutral-600">从催化剂浆料制备到单电池测试与数据分析，可单独委托一项服务，也可组合多项服务。请在询价时说明样品数量、实验目标和所需交付内容。</p>
                 </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div class="border border-neutral-200 rounded-3xl p-8 bg-neutral-50 hover:bg-white transition-all">
-                        <div class="w-12 h-12 rounded-2xl bg-neutral-900 text-white flex items-center justify-center text-xl mb-6">
-                            <i class="fa-solid fa-flask"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-neutral-900">高温燃料电池测试</h3>
-                        <p class="mt-3 text-sm text-neutral-500 font-light leading-relaxed">
-                            从单电池夹具到科研电堆，根据活性面积、工作温度与冷却方式选择实验配置。
-                        </p>
-                        <ul class="mt-6 space-y-2 text-xs font-medium text-neutral-700">
-                            <li><i class="fa-solid fa-check text-neutral-900 mr-2"></i> 单电池与多池平行测试夹具</li>
-                            <li><i class="fa-solid fa-check text-neutral-900 mr-2"></i> 闭式风冷与液冷科研电堆</li>
-                        </ul>
-                    </div>
-
-                    <div class="border border-neutral-200 rounded-3xl p-8 bg-neutral-50 hover:bg-white transition-all">
-                        <div class="w-12 h-12 rounded-2xl bg-neutral-900 text-white flex items-center justify-center text-xl mb-6">
-                            <i class="fa-solid fa-atom"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-neutral-900">电化学材料与单电池</h3>
-                        <p class="mt-3 text-sm text-neutral-500 font-light leading-relaxed">
-                            根据电极反应与贵金属含量选择催化剂。开发 SOFC 电堆时，可按装配尺寸选择平板电池和连接体涂层。
-                        </p>
-                        <ul class="mt-6 space-y-2 text-xs font-medium text-neutral-700">
-                            <li><i class="fa-solid fa-check text-neutral-900 mr-2"></i> 燃料电池与水电解催化剂</li>
-                            <li><i class="fa-solid fa-check text-neutral-900 mr-2"></i> SOFC 平板电池与连接体防护涂层</li>
-                        </ul>
-                    </div>
-
-                    <div class="border border-neutral-200 rounded-3xl p-8 bg-neutral-50 hover:bg-white transition-all">
-                        <div class="w-12 h-12 rounded-2xl bg-neutral-900 text-white flex items-center justify-center text-xl mb-6">
-                            <i class="fa-solid fa-industry"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-neutral-900">精密供液与灌装</h3>
-                        <p class="mt-3 text-sm text-neutral-500 font-light leading-relaxed">
-                            根据介质、单次液量和通道数选择注射泵、蠕动泵或多通道灌装系统。
-                        </p>
-                        <ul class="mt-6 space-y-2 text-xs font-medium text-neutral-700">
-                            <li><i class="fa-solid fa-check text-neutral-900 mr-2"></i> 实验室微量进样与仪器配套</li>
-                            <li><i class="fa-solid fa-check text-neutral-900 mr-2"></i> 多通道定量分装与管路配件</li>
-                        </ul>
-                    </div>
-                </div>
+                <div id="serviceGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
             </div>
         </section>
 
@@ -386,8 +340,8 @@
                     </div>
 
                     <div class="lg:col-span-7 border border-neutral-200 rounded-3xl p-8 lg:p-12 bg-white shadow-sm">
-                        <h2 class="text-2xl font-bold tracking-tight text-neutral-900">产品询价申请（RFQ）</h2>
-                        <p class="mt-4 text-sm text-neutral-600 leading-relaxed">请在 Google 表单中填写联系方式、产品型号和预计采购数量。点击表单底部的「提交」后，销售团队即可收到您的需求。</p>
+                        <h2 class="text-2xl font-bold tracking-tight text-neutral-900">产品与服务询价（RFQ）</h2>
+                        <p class="mt-4 text-sm text-neutral-600 leading-relaxed">请在 Google 表单中填写联系方式。服务询价可选择「综合咨询 / 多项采购」，在产品名称栏填写服务项目，并在详细需求中注明实验条件。</p>
                         <p id="rfqSelection" class="mt-5 text-sm text-neutral-700 break-words" hidden></p>
                         <a id="rfqFormLink" href="https://docs.google.com/forms/d/e/1FAIpQLSe3ovOMZuX3Gf6-ff4ta7ptr_KXwiEKnKdSTAJpw-0s6yvD_Q/viewform" target="_blank" rel="noopener noreferrer"
                            class="mt-7 flex items-center justify-center gap-3 rounded-xl bg-black py-4 text-sm font-semibold text-white hover:bg-neutral-800">
@@ -414,7 +368,7 @@
 
                 <div id="rfqItemsList" class="py-6 space-y-4">
                     <!-- Dynamic RFQ Items -->
-                    <p class="text-sm text-neutral-400 font-light text-center py-8">您的询价清单为空，点击产品卡片上的“+ 询价”添加。</p>
+                    <p class="text-sm text-neutral-400 font-light text-center py-8">询价清单为空，可从产品或服务页面添加项目。</p>
                 </div>
             </div>
 
@@ -449,8 +403,8 @@
         </div>
     </footer>
 
-    <script src="assets/english.js?v=shdeoksan"></script>
-    <script src="assets/language.js?v=en-default"></script>
+    <script src="assets/english.js?v=service"></script>
+    <script src="assets/language.js?v=service"></script>
     <script src="assets/ht/catalog.js"></script>
     <script src="assets/chonry/catalog.js"></script>
     <script src="assets/sinocat/catalog.js"></script>
@@ -458,6 +412,76 @@
     <script>
         const productsData = [...htProducts, ...chonryProducts, ...sinocatProducts, ...shdeoksanProducts];
         let selectedCategory = 'materials';
+
+        const services = [
+            {
+                "id": "service-ink",
+                "icon": "flask",
+                "name": "催化剂浆料制备",
+                "description": "根据催化剂、离聚物和溶剂体系配制与分散浆料。请注明目标固含量、配比和所需浆料量。",
+                "badge": "服务"
+            },
+            {
+                "id": "service-spray",
+                "icon": "spray-can",
+                "name": "CCM / MEA 喷涂",
+                "description": "按膜材尺寸、有效面积及阴阳极目标载量喷涂催化层。可提供自备浆料或一并委托制浆。",
+                "badge": "服务"
+            },
+            {
+                "id": "service-characterization",
+                "icon": "microscope",
+                "name": "材料与电极表征",
+                "description": "围绕催化剂、涂层或膜电极的研究目标，确定表征方法、取样位置和对比项目。请注明样品形态与关注的指标。",
+                "badge": "服务"
+            },
+            {
+                "id": "service-fixture",
+                "icon": "screwdriver-wrench",
+                "name": "测试夹具制作",
+                "description": "根据活性面积、流场图纸和接口要求制作夹具。请提供工作温度、压力、密封要求及现有台架信息。",
+                "badge": "服务"
+            },
+            {
+                "id": "service-assembly",
+                "icon": "layer-group",
+                "name": "单电池组装",
+                "description": "按指定结构装配膜电极、气体扩散层、密封垫和流场板。请说明各部件的尺寸、供料方式和装配要求。",
+                "badge": "服务"
+            },
+            {
+                "id": "service-testing",
+                "icon": "gauge-high",
+                "name": "单电池性能测试",
+                "description": "按约定工况测试单电池性能，记录极化曲线与功率密度。请注明燃料组成、温度、湿度、压力及负载范围。",
+                "badge": "服务"
+            },
+            {
+                "id": "service-analysis",
+                "icon": "chart-line",
+                "name": "实验数据分析",
+                "description": "整理原始数据，比较不同样品或工况下的电压、电流密度与功率密度。可按项目需求汇总曲线、对比表和分析说明。",
+                "badge": "服务"
+            }
+        ];
+
+        function renderServices() {
+            document.getElementById('serviceGrid').innerHTML = services.map((item, i) => `
+                <article class="flex flex-col p-7 rounded-3xl border border-neutral-200">
+                    <div class="flex justify-between items-center">
+                        <i aria-hidden="true" class="fa-solid fa-${item.icon} text-xl"></i>
+                        <span class="font-mono text-sm text-neutral-400">${String(i+1).padStart(2,'0')}</span>
+                    </div>
+                    <h2 class="mt-6 font-bold text-xl">${tr(item.name)}</h2>
+                    <p class="mt-3 mb-7 text-sm leading-relaxed text-neutral-600">${tr(item.description)}</p>
+                    <button class="mt-auto self-start text-sm font-semibold hover:underline" onclick="addToRFQ('${item.id}')">+ ${tr('加入询价清单')}</button>
+                </article>`).join('') + `
+                <div class="md:col-span-1 xl:col-span-2 bg-neutral-900 text-white p-8 rounded-3xl flex flex-col justify-center items-start">
+                    <h2 class="font-bold text-2xl">${tr('提交服务需求')}</h2>
+                    <p class="mt-3 mb-6 text-sm text-neutral-300 leading-relaxed">${tr('选择服务后，请在表单中补充样品信息、测试条件和交付要求。')}</p>
+                    <button class="bg-white px-6 py-3 text-black font-semibold rounded-full text-sm" onclick="switchTab('contact')">${tr('前往询价')} →</button>
+                </div>`;
+        }
 
         // RFQ Cart State
         let rfqCart = [];
@@ -676,7 +700,7 @@
 
         // RFQ Drawer Handlers
         function addToRFQ(productId) {
-            const product = productsData.find(p => p.id === productId);
+            const product = productsData.find(p => p.id === productId) || services.find(p => p.id === productId);
             if (!product) return;
 
             if (!rfqCart.some(item => item.id === productId)) {
@@ -685,7 +709,7 @@
                 renderRFQList();
                 showToast(language === 'en' ? `Added ${tr(product.name)} to your quote list` : `已添加 [${product.name}] 至询价单`);
             } else {
-                showToast(`${tr('该零部件已在询价单中')}`);
+                showToast(`${tr('该项目已在询价清单中')}`);
             }
         }
 
@@ -709,7 +733,7 @@
         function renderRFQList() {
             const list = document.getElementById('rfqItemsList');
             if (rfqCart.length === 0) {
-                list.innerHTML = `<p class="text-sm text-neutral-400 font-light text-center py-8">${tr('您的询价清单为空，点击产品卡片上的“+ 询价”添加。')}</p>`;
+                list.innerHTML = `<p class="text-sm text-neutral-400 font-light text-center py-8">${tr('询价清单为空，可从产品或服务页面添加项目。')}</p>`;
                 return;
             }
 
@@ -749,14 +773,14 @@
             }, 2500);
         }
 
-        // Public Google Forms prefill link. Only product names are included.
+        // Public Google Forms prefill link. Only product and service names are included.
         const formLink = document.getElementById('rfqFormLink');
         const formBase = formLink.href;
         function updateInquiryLink() {
             const selection = document.getElementById('rfqSelection');
             const names = rfqCart.map(item => tr(item.name)).join(language === 'en' ? ', ' : '；');
             selection.hidden = !names;
-            selection.textContent = names ? tr('以下产品将自动填入表单，请补充数量。') + names : '';
+            selection.textContent = names ? tr('以下项目将自动填入表单，请补充数量或服务要求。') + names : '';
             formLink.href = names ? formBase + '?usp=pp_url&entry.1584651241=' + encodeURIComponent(names) : formBase;
         }
 
