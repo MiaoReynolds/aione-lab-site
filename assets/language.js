@@ -1,4 +1,4 @@
-let language = 'zh';
+let language = 'en';
 let detailId;
 const staticTranslations = [];
 
@@ -36,14 +36,16 @@ function initLanguage() {
     }
     let saved;
     try { saved = localStorage.getItem('sugitech.language'); } catch {}
-    setLanguage(saved === 'en' ? 'en' : 'zh');
+    setLanguage(saved === 'zh' ? 'zh' : 'en', false);
 }
 
-function setLanguage(value) {
+function setLanguage(value, remember = true) {
     language = value;
     document.documentElement.lang = value === 'en' ? 'en' : 'zh-CN';
     document.getElementById('languageSelect').value = value;
-    try { localStorage.setItem('sugitech.language', value); } catch {}
+    if (remember) {
+        try { localStorage.setItem('sugitech.language', value); } catch {}
+    }
     staticTranslations.forEach(update => update());
     renderHomeProducts();
     renderCatalog();
