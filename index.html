@@ -274,9 +274,13 @@
         <section id="page-service" class="page-content hidden py-16">
             <div class="max-w-7xl mx-auto px-6">
                 <div class="max-w-3xl mx-auto text-center mb-12">
-                    <h1 class="text-4xl font-extrabold tracking-tight">燃料电池技术服务</h1>
-                    <p class="mt-5 leading-relaxed text-neutral-600">从催化剂浆料制备到单电池测试与数据分析，可单独委托一项服务，也可组合多项服务。请在询价时说明样品数量、实验目标和所需交付内容。</p>
+                    <h1 class="text-4xl font-extrabold tracking-tight">燃料电池与电解槽技术服务</h1>
+                    <p class="mt-5 leading-relaxed text-neutral-600">可单独委托测试、组装或设计评审，也可组合多项服务。点击照片查看实验室设备，询价时请说明样品数量、实验目标和交付要求。</p>
                 </div>
+                <dialog id="servicePhoto" class="m-auto rounded-xl backdrop:bg-black/80" onclick="this.close()">
+                    <button class="absolute right-3 top-3 rounded-full bg-black text-white w-10 h-10 text-2xl" aria-label="Close / 关闭">×</button>
+                    <img style="max-height:88vh;max-width:90vw" alt="">
+                </dialog>
                 <div id="serviceGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
             </div>
         </section>
@@ -403,7 +407,7 @@
         </div>
     </footer>
 
-    <script src="assets/english.js?v=service"></script>
+    <script src="assets/english.js?v=service-photos"></script>
     <script src="assets/language.js?v=service"></script>
     <script src="assets/ht/catalog.js"></script>
     <script src="assets/chonry/catalog.js"></script>
@@ -414,6 +418,106 @@
         let selectedCategory = 'materials';
 
         const services = [
+            {
+                "id": "service-testing",
+                "icon": "gauge-high",
+                "name": "燃料电池单电池性能测试",
+                "description": "按约定工况测试单电池性能，记录极化曲线与功率密度。请注明燃料组成、温度、湿度、压力及负载范围。",
+                "badge": "服务",
+                "photo": 1661,
+                "y": 48
+            },
+            {
+                "id": "service-electrolyzer",
+                "badge": "服务",
+                "photo": 1666,
+                "y": 49,
+                "name": "电解槽性能测试",
+                "description": "在约定温度和供液条件下，测量不同电流密度下的槽电压。请提供电解槽类型、有效面积和测试范围。"
+            },
+            {
+                "id": "service-solid-oxide",
+                "badge": "服务",
+                "photo": 1667,
+                "y": 51,
+                "name": "SOFC / SOEC 性能测试（10 cm × 10 cm）",
+                "description": "针对 10 cm × 10 cm 电池片，按发电或电解模式测试高温性能。请注明工作模式、温度、气体组成和有效面积。"
+            },
+            {
+                "id": "service-leak",
+                "badge": "服务",
+                "photo": 1670,
+                "y": 56,
+                "name": "密封性测试",
+                "description": "按指定气路检查单电池或电堆的密封性。请提供气路图、测试介质、允许压差和泄漏判定标准。"
+            },
+            {
+                "id": "service-monitoring",
+                "badge": "服务",
+                "photo": 1668,
+                "y": 58,
+                "name": "单片电压巡检设备与服务",
+                "description": "可咨询巡检设备选配，也可委托逐片采集电压、比较片间差异。请注明电堆片数、电压范围和采样要求。"
+            },
+            {
+                "id": "service-analysis",
+                "icon": "chart-line",
+                "name": "实验数据分析",
+                "description": "整理原始数据，比较不同样品或工况下的电压、电流密度与功率密度。可按项目需求汇总曲线、对比表和分析说明。",
+                "badge": "服务",
+                "photo": 1662,
+                "y": 50
+            },
+            {
+                "id": "service-fixture",
+                "icon": "screwdriver-wrench",
+                "name": "测试夹具制作",
+                "description": "根据活性面积、流场图纸和接口要求制作夹具。请提供工作温度、压力、密封要求及现有台架信息。",
+                "badge": "服务",
+                "photo": 1663,
+                "y": 50
+            },
+            {
+                "id": "service-short-stack",
+                "badge": "服务",
+                "photo": 1664,
+                "y": 52,
+                "name": "短堆组装夹具",
+                "description": "根据短堆尺寸、片数和压紧方式设计组装夹具。请提供端板图纸、定位基准和装配空间限制。"
+            },
+            {
+                "id": "service-stack",
+                "badge": "服务",
+                "photo": 1671,
+                "y": 51,
+                "name": "整堆组装",
+                "description": "按图纸完成电堆叠装、定位与紧固。请提供零部件清单、片数、压紧要求及验收标准。"
+            },
+            {
+                "id": "service-assembly",
+                "icon": "layer-group",
+                "name": "单电池组装",
+                "description": "按指定结构装配膜电极、气体扩散层、密封垫和流场板。请说明各部件的尺寸、供料方式和装配要求。",
+                "badge": "服务",
+                "photo": 1669,
+                "y": 52
+            },
+            {
+                "id": "service-advice",
+                "badge": "服务",
+                "photo": 1665,
+                "y": 65,
+                "name": "组装建议",
+                "description": "结合装配照片与记录，检查定位、密封垫配合和紧固顺序，给出下一次组装的调整建议。"
+            },
+            {
+                "id": "service-design",
+                "badge": "服务",
+                "photo": 1663,
+                "y": 68,
+                "name": "设计改进建议",
+                "description": "结合流场板、密封结构和接口图纸，分析测试中出现的问题，提出可通过下一轮实验验证的设计修改建议。"
+            },
             {
                 "id": "service-ink",
                 "icon": "flask",
@@ -434,53 +538,35 @@
                 "name": "材料与电极表征",
                 "description": "围绕催化剂、涂层或膜电极的研究目标，确定表征方法、取样位置和对比项目。请注明样品形态与关注的指标。",
                 "badge": "服务"
-            },
-            {
-                "id": "service-fixture",
-                "icon": "screwdriver-wrench",
-                "name": "测试夹具制作",
-                "description": "根据活性面积、流场图纸和接口要求制作夹具。请提供工作温度、压力、密封要求及现有台架信息。",
-                "badge": "服务"
-            },
-            {
-                "id": "service-assembly",
-                "icon": "layer-group",
-                "name": "单电池组装",
-                "description": "按指定结构装配膜电极、气体扩散层、密封垫和流场板。请说明各部件的尺寸、供料方式和装配要求。",
-                "badge": "服务"
-            },
-            {
-                "id": "service-testing",
-                "icon": "gauge-high",
-                "name": "单电池性能测试",
-                "description": "按约定工况测试单电池性能，记录极化曲线与功率密度。请注明燃料组成、温度、湿度、压力及负载范围。",
-                "badge": "服务"
-            },
-            {
-                "id": "service-analysis",
-                "icon": "chart-line",
-                "name": "实验数据分析",
-                "description": "整理原始数据，比较不同样品或工况下的电压、电流密度与功率密度。可按项目需求汇总曲线、对比表和分析说明。",
-                "badge": "服务"
             }
         ];
 
         function renderServices() {
             document.getElementById('serviceGrid').innerHTML = services.map((item, i) => `
-                <article class="flex flex-col p-7 rounded-3xl border border-neutral-200">
-                    <div class="flex justify-between items-center">
-                        <i aria-hidden="true" class="fa-solid fa-${item.icon} text-xl"></i>
-                        <span class="font-mono text-sm text-neutral-400">${String(i+1).padStart(2,'0')}</span>
+                <article class="flex flex-col overflow-hidden rounded-3xl border border-neutral-200">
+                    ${item.photo ? `<button class="group relative overflow-hidden cursor-zoom-in" style="aspect-ratio: 3/2" onclick="showServicePhoto(${i})" aria-label="${tr('查看设备实拍')} · ${tr(item.name)}">
+                        <img loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" style="object-position:center ${item.y}%" src="assets/services/${item.photo}.webp" alt="${tr(item.name)}">
+                        <span class="absolute bottom-3 right-3 bg-black/70 text-white rounded-full px-3 py-1" aria-hidden="true">↗</span>
+                    </button>` : `<i aria-hidden="true" class="fa-solid fa-${item.icon} text-xl px-7 pt-7"></i>`}
+                    <div class="flex flex-col flex-1 p-6">
+                        <h2 class="font-bold text-xl">${tr(item.name)}</h2>
+                        <p class="mt-3 mb-7 text-sm leading-relaxed text-neutral-600">${tr(item.description)}</p>
+                        <button class="add-service mt-auto self-start text-sm font-semibold hover:underline" onclick="addToRFQ('${item.id}')">+ ${tr('加入询价清单')}</button>
                     </div>
-                    <h2 class="mt-6 font-bold text-xl">${tr(item.name)}</h2>
-                    <p class="mt-3 mb-7 text-sm leading-relaxed text-neutral-600">${tr(item.description)}</p>
-                    <button class="mt-auto self-start text-sm font-semibold hover:underline" onclick="addToRFQ('${item.id}')">+ ${tr('加入询价清单')}</button>
                 </article>`).join('') + `
-                <div class="md:col-span-1 xl:col-span-2 bg-neutral-900 text-white p-8 rounded-3xl flex flex-col justify-center items-start">
+                <div class="col-span-full bg-neutral-900 text-white p-8 rounded-3xl flex flex-col justify-center items-start">
                     <h2 class="font-bold text-2xl">${tr('提交服务需求')}</h2>
                     <p class="mt-3 mb-6 text-sm text-neutral-300 leading-relaxed">${tr('选择服务后，请在表单中补充样品信息、测试条件和交付要求。')}</p>
                     <button class="bg-white px-6 py-3 text-black font-semibold rounded-full text-sm" onclick="switchTab('contact')">${tr('前往询价')} →</button>
                 </div>`;
+        }
+
+        function showServicePhoto(i) {
+            const dialog = document.getElementById('servicePhoto');
+            const img = dialog.querySelector('img');
+            img.src = 'assets/services/' + services[i].photo + '.webp';
+            img.alt = tr(services[i].name);
+            dialog.showModal();
         }
 
         // RFQ Cart State
