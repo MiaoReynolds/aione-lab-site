@@ -48,6 +48,7 @@ function setLanguage(value, remember = true) {
     }
     staticTranslations.forEach(update => update());
     renderHomeProducts();
+    renderServices();
     renderCatalog();
     renderRFQList();
     updateInquiryLink();
