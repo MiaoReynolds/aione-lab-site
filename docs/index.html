@@ -159,13 +159,14 @@
                             查看技术服务
                         </button>
                         <button onclick="switchTab('contact')" class="w-full sm:w-auto px-8 py-4 border border-neutral-700 text-white font-medium text-sm rounded-full tracking-wider uppercase hover:bg-white/10 transition-all">
-                            咨询项目需求
+                            询价或预约沟通
                         </button>
                     </div>
 
                 </div>
             </div>
 
+            <div class="max-w-7xl mx-auto px-6 pt-16" id="homeEquipment"></div>
             <!-- Featured Products Cards Showcase (Tesla Card Style) -->
             <div class="max-w-7xl mx-auto px-6 py-24">
                 <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
@@ -250,6 +251,7 @@
                         <option value="shdeoksan">上海德欧隆</option>
                     </select>
                 </div>
+                <div id="catalogEquipment" class="mb-10"></div>
                 <div id="categoryFilters" role="group" aria-label="产品分类" class="grid grid-cols-2 lg:grid-cols-4 gap-2 bg-neutral-100 p-2 rounded-2xl"></div>
                 <aside hidden id="meaOption" class="mt-6 rounded-xl border p-5 text-sm">
                     <strong>高温膜电极选配</strong>
@@ -346,6 +348,22 @@
                             </div>
 
                         </div>
+                        <form class="mt-8 border-t pt-6 space-y-4 text-sm" onsubmit="event.preventDefault(); composeInquiry()">
+                            <h2 class="text-xl font-bold">邮件预约沟通</h2>
+                            <label class="block"><span>希望的沟通方式</span>
+                                <select id="meetingType" class="block w-full mt-2 p-3 rounded-xl border bg-white">
+                                    <option>邮件咨询</option>
+                                    <option>预约在线沟通</option>
+                                    <option>预约当面洽谈</option>
+                                </select>
+                            </label>
+                            <label class="flex items-center gap-2"><input type="checkbox" id="expertRequest" class="w-4 h-4"><span>转人工 / 专家</span></label>
+                            <label class="block"><span>需求与预约时间</span>
+                                <textarea id="meetingDetails" rows="4" maxlength="600" class="block mt-2 w-full border p-3 rounded-xl" placeholder="请填写需求、方便的时间和时区。面谈请注明城市。"></textarea>
+                            </label>
+                            <button class="border border-neutral-900 font-semibold rounded-xl p-3 w-full hover:bg-neutral-100">生成邮件草稿 ↗</button>
+                            <p class="text-xs text-neutral-500 leading-relaxed">邮件将带上询价清单。请在邮箱中确认发送，具体时间以双方邮件确认为准。</p>
+                        </form>
                     </div>
 
                     <div class="lg:col-span-7 border border-neutral-200 rounded-3xl p-8 lg:p-12 bg-white shadow-sm">
@@ -412,7 +430,7 @@
         </div>
     </footer>
 
-    <script src="assets/english.js?v=hydrogen"></script>
+    <script src="assets/english.js?v=equipment-meeting"></script>
     <script src="assets/language.js?v=service"></script>
     <script src="assets/ht/catalog.js"></script>
     <script src="assets/chonry/catalog.js"></script>
@@ -605,8 +623,94 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        const equipmentGroups = [
+            {
+                "title": "制氢、储氢与加氢",
+                "items": [
+                    {
+                        "id": "equipment-electrolysis",
+                        "name": "电解水制氢设备",
+                        "aliases": "电解槽 electrolyzer electrolyser"
+                    },
+                    {
+                        "id": "equipment-station",
+                        "name": "制氢站",
+                        "aliases": "制氢站站房"
+                    },
+                    {
+                        "id": "equipment-cylinder",
+                        "name": "氢气瓶",
+                        "aliases": "储氢瓶 hydrogen gas cylinder"
+                    },
+                    {
+                        "id": "equipment-nozzle",
+                        "name": "加氢枪",
+                        "aliases": "加氢站 refuelling"
+                    }
+                ]
+            },
+            {
+                "title": "合成化工",
+                "items": [
+                    {
+                        "id": "equipment-ammonia",
+                        "name": "合成氨设备",
+                        "aliases": "NH3"
+                    },
+                    {
+                        "id": "equipment-methanol",
+                        "name": "合成甲醇设备",
+                        "aliases": "CH3OH"
+                    },
+                    {
+                        "id": "equipment-methane",
+                        "name": "合成甲烷设备",
+                        "aliases": "甲烷化 methanation CH4"
+                    }
+                ]
+            },
+            {
+                "title": "工业燃烧",
+                "items": [
+                    {
+                        "id": "equipment-burner",
+                        "name": "氢燃烧器",
+                        "aliases": "氢气燃烧器"
+                    },
+                    {
+                        "id": "equipment-metallurgy",
+                        "name": "氢冶金燃烧器",
+                        "aliases": "冶金燃烧器 metallurgical burner"
+                    }
+                ]
+            }
+        ];
+        const equipment = equipmentGroups.flatMap(group => group.items.map(item => ({...item, badge: group.title})));
+
+        function renderEquipment(container, items) {
+            container.hidden = !items.length;
+            container.innerHTML = items.length ? `
+                <div class="flex flex-wrap gap-4 justify-between items-center">
+                    <h2 class="text-2xl font-bold tracking-tight">${tr('氢能项目设备询价')}</h2>
+                    <button class="text-sm font-semibold underline underline-offset-4" onclick="switchTab('contact')">${tr('查看清单并询价 →')}</button>
+                </div>
+                <p class="mt-3 text-sm text-neutral-600">${tr('可选择多项设备一起询价。尚未确定型号？告诉我们用途、目标产能或用量即可。')}</p>
+                <div class="grid lg:grid-cols-3 gap-5 mt-6">
+                    ${equipmentGroups.map(({title}) => {
+                        const rows = items.filter(item => item.badge === title);
+                        return rows.length ? `<section class="rounded-2xl bg-neutral-50 border p-5">
+                            <h3 class="font-bold mb-3">${tr(title)}</h3>
+                            ${rows.map(item => `<button class="flex w-full text-left justify-between gap-3 items-center py-3 border-t text-sm hover:text-blue-700"
+                                aria-label="${tr('加入询价清单')} · ${tr(item.name)}" onclick="addToRFQ('${item.id}')">
+                                ${tr(item.name)}<span aria-hidden="true" class="text-xl">+</span></button>`).join('')}
+                        </section>` : '';
+                    }).join('')}
+                </div>` : '';
+        }
+
         // Render Home Product Grid (First 3 item teasers)
         function renderHomeProducts() {
+            renderEquipment(document.getElementById('homeEquipment'), equipment);
             const container = document.getElementById('homeProductGrid');
             if (!container) return;
 
@@ -660,6 +764,9 @@
             const brand = document.getElementById('brandFilter').value;
             const normalize = text => text.toLowerCase().replace(/[\s-]/g, '');
             const query = normalize(document.getElementById('productSearch').value);
+            const projects = brand === 'all' ? equipment.filter(item =>
+                normalize([item.name, english[item.name], item.aliases, item.badge, english[item.badge]].join(' ')).includes(query)) : [];
+            renderEquipment(document.getElementById('catalogEquipment'), projects);
             const matches = catalogs[brand].filter(p => normalize([p.name, p.subtitle, p.aliases, english[p.name], english[p.badge], english[p.subtitle],
                 ['STE-011-004','single25'].includes(p.id) ? '高温膜电极 MEA' : '',
                 ...p.specs.filter(s => ['型号','系列','脚踏开关','管路','定位'].includes(s.key)).map(s => s.key + s.val)
@@ -683,7 +790,7 @@
                 <section>
                     <h2 class="text-xl font-bold mb-5">${tr(label)} <span class="text-sm font-normal text-neutral-500 ml-2">${items.length} ${language === 'en' ? (items.length === 1 ? 'item' : 'items') : '款'}</span></h2>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">${items.map(createTeslaCardHTML).join('')}</div>
-                </section>`).join('') : `<p class="text-center text-neutral-500">${tr('未找到匹配产品，请更换关键词或选择全部品牌。')}</p>`;
+                </section>`).join('') : projects.length ? '' : `<p class="text-center text-neutral-500">${tr('未找到匹配产品，请更换关键词或选择全部品牌。')}</p>`;
         }
 
         // Generate Tesla-style Liftable Product Card HTML
@@ -791,7 +898,7 @@
 
         // RFQ Drawer Handlers
         function addToRFQ(productId) {
-            const product = productsData.find(p => p.id === productId) || services.find(p => p.id === productId);
+            const product = productsData.find(p => p.id === productId) || services.find(p => p.id === productId) || equipment.find(p => p.id === productId);
             if (!product) return;
 
             if (!rfqCart.some(item => item.id === productId)) {
@@ -867,6 +974,20 @@
         // Public Google Forms prefill link. Only product and service names are included.
         const formLink = document.getElementById('rfqFormLink');
         const formBase = formLink.href;
+        function inquiryEmail() {
+            const method = document.getElementById('meetingType').selectedOptions[0].text;
+            const expert = document.getElementById('expertRequest').checked ? tr('转人工 / 专家') : '';
+            const names = rfqCart.map(item => tr(item.name));
+            const subject = [method, expert].filter(Boolean).join(' · ');
+            const body = [subject, names.length ? tr('设备与服务') + '\n' + names.join('\n') : '',
+                document.getElementById('meetingDetails').value.trim()].filter(Boolean).join('\n\n');
+            return 'mailto:sales@sugitechfc.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        }
+
+        function composeInquiry() {
+            window.location.href = inquiryEmail();
+        }
+
         function updateInquiryLink() {
             const selection = document.getElementById('rfqSelection');
             const names = rfqCart.map(item => tr(item.name)).join(language === 'en' ? ', ' : '；');
