@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SUGITECH | 燃料电池与流体设备</title>
+    <meta name="description" content="SUGITECH provides hydrogen technology products and engineering services for hydrogen production, storage, transport, refueling and end use.">
+    <title>SUGITECH | 氢能技术与全产业链服务</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -132,7 +133,7 @@
         <!-- PAGE 1: HOME PAGE VIEW -->
         <section id="page-home" class="page-content block">
             <!-- Hero Banner Section -->
-            <div class="relative bg-neutral-950 text-white overflow-hidden py-24 lg:py-36">
+            <div class="relative bg-neutral-950 text-white overflow-hidden py-20 lg:py-28">
                 <!-- Subtle Gradient Background Graphic -->
                 <div class="absolute inset-0 opacity-20 pointer-events-none">
                     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-600 rounded-full blur-[140px]"></div>
@@ -141,21 +142,24 @@
                 <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
                     <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/10 text-white/80 text-xs font-medium tracking-wider uppercase mb-6 backdrop-blur-sm border border-white/10">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>下一代氢能源动力解决方案</span>
+                        <span>氢能全产业链产品与服务</span>
                     </div>
                     <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-none">
-                        燃料电池与流体设备
+                        氢能技术
                     </h1>
-                    <p class="mt-6 text-lg sm:text-xl text-neutral-400 max-w-2xl mx-auto font-light leading-relaxed">
-                        提供高温电堆、测试夹具、电催化剂与精密泵，支持从实验室研究到设备集成的选型与采购。
+                    <p class="mt-6 text-lg sm:text-xl text-neutral-300 max-w-3xl mx-auto font-light leading-relaxed">
+                        从制氢、储氢、运氢、加氢到终端应用，SUGITECH 提供设备与材料采购、技术选型、性能测试和系统集成支持。
                     </p>
 
-                    <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <div class="mt-10 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
                         <button onclick="openCatalog()" class="w-full sm:w-auto px-8 py-4 bg-white text-black font-semibold text-sm rounded-full tracking-wider uppercase hover:bg-neutral-200 transition-all shadow-lg hover:shadow-xl">
-                            探索核心产品
+                            浏览氢能产品
+                        </button>
+                        <button onclick="switchTab('service')" class="w-full sm:w-auto px-8 py-4 border border-neutral-700 text-white font-medium text-sm rounded-full tracking-wider uppercase hover:bg-white/10 transition-all">
+                            查看技术服务
                         </button>
                         <button onclick="switchTab('contact')" class="w-full sm:w-auto px-8 py-4 border border-neutral-700 text-white font-medium text-sm rounded-full tracking-wider uppercase hover:bg-white/10 transition-all">
-                            获取样品与规格书
+                            咨询项目需求
                         </button>
                     </div>
 
@@ -167,10 +171,11 @@
                 <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
                     <div>
                         <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">PRODUCT SHOWCASE</span>
-                        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 mt-2">核心产品矩阵</h2>
+                        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 mt-2">精选氢能产品</h2>
                     </div>
                     <p class="text-sm text-neutral-500 max-w-md mt-4 md:mt-0 font-light">
-                        鼠标悬停查看卡片概览，点击直接跳转至专属规格页面或加入询价。
+                        这里展示部分产品。需要其他设备、材料或技术服务？
+                        <button onclick="switchTab('contact')" class="underline underline-offset-4 text-neutral-900">联系工程师 →</button>
                     </p>
                 </div>
 
@@ -229,7 +234,7 @@
                 <!-- Page Header -->
                 <div class="text-center max-w-3xl mx-auto mb-8">
                     <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">PRODUCTS & COMPONENTS</span>
-                    <h1 class="text-4xl font-extrabold tracking-tight text-neutral-900 mt-2">燃料电池零部件与流体设备</h1>
+                    <h1 class="text-4xl font-extrabold tracking-tight text-neutral-900 mt-2">氢能设备、零部件与材料</h1>
                     <p class="mt-4 text-neutral-500 font-light text-base">
                         选择分类查看各系列产品，或按品牌和型号筛选。
                     </p>
@@ -274,7 +279,7 @@
         <section id="page-service" class="page-content hidden py-16">
             <div class="max-w-7xl mx-auto px-6">
                 <div class="max-w-3xl mx-auto text-center mb-12">
-                    <h1 class="text-4xl font-extrabold tracking-tight">燃料电池与电解槽技术服务</h1>
+                    <h1 class="text-4xl font-extrabold tracking-tight">氢能技术服务</h1>
                     <p class="mt-5 leading-relaxed text-neutral-600">可单独委托测试、组装或设计评审，也可组合多项服务。点击照片查看实验室设备，询价时请说明样品数量、实验目标和交付要求。</p>
                 </div>
                 <dialog id="servicePhoto" class="m-auto rounded-xl backdrop:bg-black/80" onclick="this.close()">
@@ -292,10 +297,10 @@
                 <div class="max-w-3xl mb-16">
                     <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">ABOUT SUGITECH</span>
                     <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-neutral-900 mt-2">
-                        以极简工程哲学，加速清洁能源时代的到来
+                        服务氢能全产业链
                     </h1>
                     <p class="mt-6 text-lg text-neutral-600 font-light leading-relaxed">
-                        SUGITECH 与创氢能源、创锐泵业、中自科技和上海德欧隆合作，为燃料电池研究、系统集成与流体传输提供产品选型和采购咨询。
+                        SUGITECH 携手合作伙伴，为制氢、储运、加氢和用氢项目提供产品与技术服务，支持从实验室研发到工程集成的各个阶段。
                     </p>
                 </div>
 
@@ -326,7 +331,7 @@
                         <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">GET IN TOUCH</span>
                         <h1 class="text-4xl font-extrabold tracking-tight text-neutral-900 mt-2">联系我们的工程师</h1>
                         <p class="mt-4 text-neutral-500 font-light text-sm leading-relaxed">
-                            如需选型或报价，请提供产品型号、使用条件和采购数量。也可以从产品详情页直接发送询价邮件。
+                            即使目录中没有所需产品或服务，也可以直接咨询。请说明氢能项目的应用场景、工况、采购数量或技术服务需求。
                         </p>
 
                         <div class="mt-10 space-y-6">
@@ -407,7 +412,7 @@
         </div>
     </footer>
 
-    <script src="assets/english.js?v=service-photos"></script>
+    <script src="assets/english.js?v=hydrogen"></script>
     <script src="assets/language.js?v=service"></script>
     <script src="assets/ht/catalog.js"></script>
     <script src="assets/chonry/catalog.js"></script>
